@@ -865,6 +865,85 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
   .app-steps li{ padding:14px; }
 }
 
+
+/* ── 앱 안내 (자세히) ── */
+.app-hero{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(32px,6vw,80px); align-items:center; }
+.app-intro .n{ display:block; font-family:var(--f-label); font-size:11px; font-weight:700; letter-spacing:.3em; color:var(--faint); margin-bottom:14px; }
+.app-intro h3{ font-family:var(--f-head); font-weight:800; font-size:clamp(26px,3.6vw,40px); line-height:1.2; margin:0; letter-spacing:-.015em; }
+.app-intro > p{ margin:18px 0 0; color:var(--muted); font-size:15px; line-height:1.75; }
+.app-promise{ list-style:none; margin:28px 0 0; padding:0; display:grid; gap:2px; border-top:1px solid var(--line-2); }
+.app-promise li{ display:grid; grid-template-columns:150px 1fr; gap:14px; padding:16px 0; border-bottom:1px solid var(--line); }
+.app-promise b{ font-size:15px; }
+.app-promise span{ color:var(--muted); font-size:14px; line-height:1.6; }
+/* 휴대폰 */
+.phone{ margin:0 auto; width:min(320px,100%); border-radius:44px; padding:12px; background:linear-gradient(160deg,#2a2a2f,#0d0d0f);
+  border:1px solid var(--line-2); box-shadow:0 40px 90px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.04); position:relative; }
+.ph-notch{ position:absolute; top:20px; left:50%; transform:translateX(-50%); width:84px; height:22px; border-radius:20px; background:#0b0b0c; z-index:2; }
+.ph-screen{ border-radius:34px; background:var(--ink); color:#111; padding:48px 16px 14px; min-height:560px; display:flex; flex-direction:column; }
+.ph-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.ph-top span{ font-family:var(--f-label); font-weight:700; font-size:12px; letter-spacing:.24em; }
+.ph-top em{ font-style:normal; font-size:10.5px; color:#8a8a90; border:1px solid #d6d3cc; border-radius:20px; padding:2px 8px; }
+.ph-tabs{ display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:4px; background:#e4e1da; border-radius:12px; margin-bottom:14px; }
+.ph-tabs button{ border:0; background:transparent; padding:8px 0; border-radius:9px; font-size:12.5px; font-weight:700; color:#6a6a70; cursor:pointer; }
+.ph-tabs button.on{ background:#fff; color:#111; box-shadow:0 2px 6px rgba(0,0,0,.08); }
+.ph-scr{ display:none; flex:1; }
+.ph-scr.on{ display:block; animation:phIn .35s ease; }
+@keyframes phIn{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+.ph-h{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; }
+.ph-h b{ font-size:15.5px; }
+.ph-h span{ font-size:11px; color:#7a7a80; }
+.ph-ex{ list-style:none; margin:0 0 10px; padding:0; background:#fff; border-radius:12px; }
+.ph-ex li{ display:flex; justify-content:space-between; gap:8px; padding:10px 12px; border-bottom:1px solid #eeeae3; font-size:12.5px; }
+.ph-ex li:last-child{ border-bottom:0; }
+.ph-ex span{ color:#55555b; white-space:nowrap; }
+.ph-chip{ font-size:11.5px; background:#fff3cd; color:#7a5a00; border-radius:8px; padding:7px 10px; margin-bottom:8px; }
+.ph-fb{ border-radius:10px; padding:9px 11px; margin-bottom:6px; font-size:12px; }
+.ph-fb b{ display:block; font-size:11.5px; margin-bottom:2px; }
+.ph-fb.good{ background:#e7f5ec; } .ph-fb.imp{ background:#eef0f6; }
+.ph-video{ font-size:11.5px; font-weight:700; color:#fff; background:#111; border-radius:10px; padding:9px 11px; }
+.ph-meals{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; }
+.meal{ background:#fff; border-radius:12px; padding:12px 6px; text-align:center; font-size:12px; }
+.meal i{ display:block; font-style:normal; font-size:24px; margin-bottom:4px; }
+.meal b{ display:block; } .meal span{ color:#1f8a4c; font-weight:700; } .meal.off{ opacity:.5; } .meal.off span{ color:#8a8a90; }
+.ph-msg{ background:#111; color:#f2f0ec; border-radius:14px 14px 14px 4px; padding:11px 12px; font-size:12.5px; line-height:1.55; margin-bottom:10px; }
+.ph-msg .who{ display:block; font-size:10.5px; color:#9a9aa0; margin-bottom:3px; }
+.ph-memo{ background:#fff; border-radius:12px; padding:10px 12px; font-size:12px; }
+.ph-memo b{ display:block; margin-bottom:2px; } .ph-memo span{ color:#55555b; }
+.ph-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; }
+.ph-stats div{ background:#fff; border-radius:12px; padding:10px 8px; text-align:center; }
+.ph-stats span{ display:block; font-size:10.5px; color:#7a7a80; margin-bottom:3px; }
+.ph-stats b{ font-family:var(--f-head); font-size:18px; color:#c10f33; } .ph-stats b.up{ color:#1f8a4c; }
+.ph-stats small{ font-size:11px; margin-left:1px; }
+.ph-chart{ width:100%; height:auto; background:#fff; border-radius:12px; padding:8px; box-sizing:border-box; }
+.ph-legend{ display:flex; gap:12px; justify-content:center; font-size:11px; color:#55555b; margin-top:6px; }
+.ph-legend i{ display:inline-block; width:10px; height:3px; border-radius:2px; vertical-align:middle; margin-right:4px; }
+.ph-bottom{ display:grid; grid-template-columns:auto 1fr auto auto; gap:6px 8px; align-items:baseline; margin-top:12px; padding:11px 12px;
+  background:#111; color:#f2f0ec; border-radius:12px; font-size:11px; }
+.ph-bottom span{ color:#9a9aa0; } .ph-bottom b{ font-size:13px; }
+/* 기능 카드 */
+.app-detail{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:clamp(40px,6vw,64px); }
+.app-detail article{ padding:22px 20px; border:1px solid var(--line-2); border-radius:16px; background:linear-gradient(180deg,rgba(255,255,255,.04),transparent); }
+.app-detail i{ display:block; font-style:normal; font-size:26px; margin-bottom:12px; }
+.app-detail h4{ font-family:var(--f-head); font-weight:800; font-size:18px; margin:0 0 6px; }
+.app-detail p{ margin:0 0 12px; color:var(--muted); font-size:13.5px; line-height:1.6; }
+.app-detail ul{ list-style:none; margin:0; padding:12px 0 0; border-top:1px solid var(--line); display:grid; gap:7px; }
+.app-detail li{ font-size:13.5px; padding-left:14px; position:relative; }
+.app-detail li::before{ content:""; position:absolute; left:0; top:.62em; width:5px; height:5px; border-radius:50%; background:var(--faint); }
+/* 시작하는 법 */
+.app-start{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:clamp(16px,3vw,28px); margin-top:12px; }
+@media (max-width:980px){ .app-detail{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:860px){
+  .app-hero{ grid-template-columns:1fr; }
+  .app-start{ grid-template-columns:1fr; }
+}
+@media (max-width:600px){
+  .app-promise li{ grid-template-columns:1fr; gap:4px; }
+  .app-detail{ grid-template-columns:1fr; }
+  .app-detail article{ padding:18px; }
+  .phone{ width:min(300px,100%); }
+  .ph-screen{ min-height:540px; }
+}
+
 /* ── 블로그(시설 안내) 버튼 ── */
 .blog-btn{ display:inline-flex; align-items:center; gap:10px; margin-top:26px; padding:13px 20px; border-radius:30px;
   border:1px solid var(--line-2); color:var(--ink); background:transparent; cursor:pointer;
@@ -1473,34 +1552,140 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
   </div>
   </div>
 
-  <!-- QR · 앱 -->
-  <div class="why-block" id="app">
-    <div class="why-sub"><span class="n">QR · APP</span><h3>QR 한 번이면, 운동 기록이 손안에</h3>
-      <p>예약부터 수업 일지, 식단, 체성분 변화까지 앱 하나로 확인하세요.</p></div>
+  <!-- =================================================================
+       QR · 앱 안내
+       ✏️ QR 이미지: .qr-box 안의 <span>QR</span> 을 <img src="QR이미지" alt="앱 설치 QR"> 로 교체
+       ✏️ 오른쪽 휴대폰 화면의 내용은 '예시'입니다. 문구만 바꿔도 됩니다.
+       ================================================================= -->
+  <div class="why-block app-sec" id="app">
+    <div class="app-hero">
+      <div class="app-intro">
+        <span class="n">FOCUS APP</span>
+        <h3>수업이 끝나도,<br>코치는 계속 곁에 있습니다.</h3>
+        <p>오늘 무엇을 했는지, 무엇이 좋아졌는지, 다음엔 무엇을 할지.<br>
+          PT의 모든 기록이 회원님 휴대폰에 그대로 남습니다.</p>
+        <ul class="app-promise">
+          <li><b>기록이 남는 PT</b><span>“지난번에 몇 kg 했더라?” 이제 기억에 의존하지 않아도 됩니다.</span></li>
+          <li><b>숫자로 보는 변화</b><span>체중 · 골격근량 · 체지방률이 쌓여 그래프가 됩니다.</span></li>
+          <li><b>수업 밖에서도 연결</b><span>식단 사진을 올리면 담당 코치가 한마디 남겨 드립니다.</span></li>
+        </ul>
+      </div>
 
-    <div class="app-grid">
-      <!-- ✏️ QR 코드: 아래 .qr-box 안을 <img src="QR이미지" alt="앱 설치 QR"> 로 교체 -->
+      <!-- 휴대폰 화면 예시 (탭을 누르면 화면이 바뀝니다) -->
+      <figure class="phone" aria-label="포커스 앱 화면 예시">
+        <div class="ph-notch"></div>
+        <div class="ph-screen">
+          <div class="ph-top"><span>FOCUS</span><em>화면 예시</em></div>
+          <div class="ph-tabs" role="tablist">
+            <button type="button" class="on" data-scr="log">수업일지</button>
+            <button type="button" data-scr="diet">식단</button>
+            <button type="button" data-scr="body">체성분</button>
+          </div>
+
+          <div class="ph-scr on" data-scr="log">
+            <div class="ph-h"><b>12회차 · 하체</b><span>50분 · 담당 코치</span></div>
+            <ul class="ph-ex">
+              <li><b>바벨 스쿼트</b><span>60kg × 12회 · 4세트</span></li>
+              <li><b>레그 프레스</b><span>120kg × 15회 · 3세트</span></li>
+              <li><b>루마니안 데드리프트</b><span>40kg × 12회 · 3세트</span></li>
+            </ul>
+            <div class="ph-chip">⚠️ 주의 · 무릎이 안쪽으로 모이지 않게</div>
+            <div class="ph-fb good"><b>✅ 좋아진 점</b><span>스쿼트 깊이가 안정적으로 내려가요</span></div>
+            <div class="ph-fb imp"><b>🔧 보완할 점</b><span>마지막 세트까지 호흡 유지하기</span></div>
+            <div class="ph-video">▶ 자세 영상 1개</div>
+          </div>
+
+          <div class="ph-scr" data-scr="diet">
+            <div class="ph-h"><b>오늘의 식단</b><span>3끼 중 2끼 체크</span></div>
+            <div class="ph-meals">
+              <div class="meal"><i>🍳</i><b>아침</b><span>✔</span></div>
+              <div class="meal"><i>🥗</i><b>점심</b><span>✔</span></div>
+              <div class="meal off"><i>🍚</i><b>저녁</b><span>—</span></div>
+            </div>
+            <div class="ph-msg"><span class="who">코치 한마디</span>단백질 양 좋아요! 저녁엔 탄수화물을 조금만 줄여볼게요 👍</div>
+            <div class="ph-memo"><b>이번 주 식단표</b><span>평일 닭가슴살 · 현미밥 1/2 · 채소 위주</span></div>
+          </div>
+
+          <div class="ph-scr" data-scr="body">
+            <div class="ph-h"><b>8주 변화</b><span>인바디 측정 기준</span></div>
+            <div class="ph-stats">
+              <div><span>체중</span><b>-3.4<small>kg</small></b></div>
+              <div><span>골격근량</span><b class="up">+1.2<small>kg</small></b></div>
+              <div><span>체지방률</span><b>-4.1<small>%</small></b></div>
+            </div>
+            <svg class="ph-chart" viewBox="0 0 200 80" aria-hidden="true">
+              <polyline points="8,20 40,26 72,31 104,40 136,46 168,55 192,60" fill="none" stroke="#c10f33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="8,62 40,60 72,57 104,55 136,52 168,49 192,46" fill="none" stroke="#0b0b0c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="ph-legend"><span><i style="background:#c10f33"></i>체지방률</span><span><i style="background:#0b0b0c"></i>골격근량</span></div>
+          </div>
+
+          <div class="ph-bottom"><span>남은 PT</span><b>8회</b><span>다음 수업</span><b>목 19:00</b></div>
+        </div>
+      </figure>
+    </div>
+
+    <!-- 기능 자세히 -->
+    <div class="app-detail">
+      <article>
+        <i aria-hidden="true">📝</i>
+        <h4>수업일지</h4>
+        <p>수업이 끝나면 코치가 일지를 정리해 올립니다.</p>
+        <ul>
+          <li>회차 · 운동 부위</li>
+          <li>종목별 무게 × 횟수 × 세트</li>
+          <li>운동 목적 · 타겟 부위 · 주의할 점</li>
+          <li>✅ 좋아진 점 · 🔧 보완할 점</li>
+          <li>자세 확인 영상</li>
+        </ul>
+      </article>
+      <article>
+        <i aria-hidden="true">🥗</i>
+        <h4>식단 피드백</h4>
+        <p>운동만큼 중요한 식단, 혼자 고민하지 마세요.</p>
+        <ul>
+          <li>끼니별 식단 체크</li>
+          <li>식단 사진에 코치 한마디</li>
+          <li>코치가 짜 준 식단표 확인</li>
+        </ul>
+      </article>
+      <article>
+        <i aria-hidden="true">📈</i>
+        <h4>체성분 기록</h4>
+        <p>측정할 때마다 기록이 쌓여 변화가 보입니다.</p>
+        <ul>
+          <li>체중</li>
+          <li>골격근량</li>
+          <li>체지방률</li>
+        </ul>
+      </article>
+      <article>
+        <i aria-hidden="true">📅</i>
+        <h4>일정 · 남은 횟수</h4>
+        <p>헷갈리던 PT 일정과 횟수를 한 화면에서.</p>
+        <ul>
+          <li>다가오는 수업 일정</li>
+          <li>회원권 · 남은 PT 횟수</li>
+          <li>수업 완료 시 횟수 자동 반영</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- 시작하는 법 -->
+    <div class="app-start">
       <div class="qr-card">
         <div class="qr-box" aria-label="앱 설치 QR 코드 자리"><span>QR</span></div>
         <div class="qr-txt">
-          <b>휴대폰 카메라로 찍어보세요</b>
-          <span>앱 설치 페이지로 바로 연결됩니다.<br>안내데스크에서도 QR을 찍을 수 있어요.</span>
+          <b>카메라로 QR을 찍어보세요</b>
+          <span>앱 설치 화면으로 바로 이동합니다.<br>QR은 안내데스크에도 있어요.</span>
         </div>
       </div>
-
       <ol class="app-steps">
-        <li><span class="no">1</span><div><b>QR 찍고 앱 설치</b><span>카메라로 QR을 비추면 설치 화면이 열립니다.</span></div></li>
-        <li><span class="no">2</span><div><b>등록한 번호로 로그인</b><span>회원 등록 때 남긴 휴대폰 번호로 시작합니다.</span></div></li>
-        <li><span class="no">3</span><div><b>바로 예약 · 기록 확인</b><span>담당 코치와 일정·기록이 자동으로 연결됩니다.</span></div></li>
+        <li><span class="no">1</span><div><b>QR 찍고 앱 설치</b><span>휴대폰 기본 카메라로 QR을 비추면 됩니다.</span></div></li>
+        <li><span class="no">2</span><div><b>안내받은 계정으로 로그인</b><span>등록할 때 안내데스크에서 로그인 방법을 알려드려요.</span></div></li>
+        <li><span class="no">3</span><div><b>첫 수업부터 자동 기록</b><span>담당 코치와 연결되어 일지 · 일정이 바로 쌓입니다.</span></div></li>
       </ol>
     </div>
-
-    <ul class="app-feats">
-      <li><i aria-hidden="true">📅</i><b>수업 예약</b><span>원하는 시간에 PT를 예약하고 일정을 한눈에</span></li>
-      <li><i aria-hidden="true">📝</i><b>수업 일지</b><span>오늘 한 운동과 코치 피드백을 다시 보기</span></li>
-      <li><i aria-hidden="true">🥗</i><b>식단 관리</b><span>식단을 올리면 코치가 확인하고 조언</span></li>
-      <li><i aria-hidden="true">📈</i><b>체성분 기록</b><span>체중 · 근육량 · 체지방 변화를 그래프로</span></li>
-    </ul>
   </div>
 </section>
 
@@ -2043,6 +2228,17 @@ initCoverflow('facilityTrack','facilityDots',{label:'시설', interval:3600});
 initCoverflow('b2CoachTrack','b2CoachDots',{label:'코치', interval:3200, onCenter:openCoachCard});
 initCoverflow('b2FacilityTrack','b2FacilityDots',{label:'시설', interval:3600});
 
+
+/* ── 앱 화면 예시 탭 ── */
+(function(){
+  var ph=document.querySelector('.phone'); if(!ph) return;
+  var tabs=ph.querySelectorAll('.ph-tabs button'), scrs=ph.querySelectorAll('.ph-scr'), i=0, timer=null;
+  function show(k){ tabs.forEach(function(t){ t.classList.toggle('on', t.getAttribute('data-scr')===k); }); scrs.forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-scr')===k); }); }
+  tabs.forEach(function(t,n){ t.addEventListener('click', function(){ i=n; show(t.getAttribute('data-scr')); clearInterval(timer); }); });
+  if(!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    timer=setInterval(function(){ i=(i+1)%tabs.length; show(tabs[i].getAttribute('data-scr')); }, 4200);
+  }
+})();
 /* ── 지점 전환 (1호점 / 2호점) ── */
 (function(){
   var cur='1';
