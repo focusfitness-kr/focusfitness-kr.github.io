@@ -980,6 +980,28 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
 @media (max-width:600px){ .real-shot{ display:none; } }
 @media (max-width:600px){ .ph-tabs.real button{ padding:6px 10px; font-size:12px; } .phone.real{ width:min(280px,100%); } }
 
+
+/* 지점 고르기 전: 첫 화면만 */
+.br-hint{ grid-column:1/-1; margin:4px 0 0; text-align:center; font-size:12.5px; color:var(--muted); transition:opacity .3s; }
+body:not(.no-branch) .br-hint{ display:none; }
+body.no-branch .br-btn{ animation:brPulse 2.4s ease-in-out infinite; }
+body.no-branch .br-btn+.br-btn{ animation-delay:.3s; }
+@keyframes brPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(255,255,255,0); } 50%{ box-shadow:0 0 0 4px rgba(255,255,255,.12); } }
+body.no-branch .fab{ display:none; }
+@media (prefers-reduced-motion:reduce){ body.no-branch .br-btn{ animation:none; } }
+
+
+/* 홈 화면에 추가 안내 */
+.a2hs{ padding:18px 20px; border-radius:14px; border:1px solid var(--line-2); background:rgba(255,255,255,.03); }
+.a2hs-t{ font-size:15.5px; }
+.a2hs-d{ margin:6px 0 14px; font-size:13px; color:var(--muted); }
+.a2hs-g{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.a2hs-g>div{ padding:14px; border-radius:12px; background:rgba(0,0,0,.25); border:1px solid var(--line); }
+.a2hs-g em{ font-style:normal; font-size:12px; font-weight:700; letter-spacing:.04em; color:var(--faint); }
+.a2hs-g ol{ margin:8px 0 0; padding-left:18px; font-size:13.5px; line-height:1.75; color:var(--muted); }
+.a2hs-g ol b{ color:var(--ink); font-weight:700; }
+@media (max-width:600px){ .a2hs-g{ grid-template-columns:1fr; } .a2hs{ padding:16px; } }
+
 /* ── 블로그(시설 안내) 버튼 ── */
 .blog-btn{ display:inline-flex; align-items:center; gap:10px; margin-top:26px; padding:13px 20px; border-radius:30px;
   border:1px solid var(--line-2); color:var(--ink); background:transparent; cursor:pointer;
@@ -989,7 +1011,7 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
   background:#03c75a; color:#fff; font-family:var(--f-head); font-weight:800; font-size:11px; line-height:1; }
 </style>
 </head>
-<body>
+<body class="no-branch">
 
 
 <!-- =====================================================================
@@ -999,7 +1021,7 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
 <nav class="nav" id="nav">
   <a class="brand" href="#" aria-label="FOCUS FITNESS"><span class="nav-logo"></span></a>
   <div class="nav-br" role="tablist" aria-label="지점 선택">
-    <button type="button" class="nb-btn on" data-to="1" aria-selected="true">1호점</button>
+    <button type="button" class="nb-btn" data-to="1" aria-selected="false">1호점</button>
     <button type="button" class="nb-btn" data-to="2" aria-selected="false">2호점</button>
   </div>
   <div class="menu">
@@ -1035,12 +1057,13 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
 
   <!-- ✏️ 지점 선택 버튼 (누르면 아래 내용이 해당 지점으로 바뀝니다) -->
   <div class="branch-switch" role="tablist" aria-label="지점 선택">
-    <button type="button" class="br-btn on" role="tab" aria-selected="true" data-to="1">
+    <button type="button" class="br-btn" role="tab" aria-selected="false" data-to="1">
       <span class="br-no">01</span><b>1호점</b><small>전주대 구정문 · 효자로</small>
     </button>
     <button type="button" class="br-btn" role="tab" aria-selected="false" data-to="2">
       <span class="br-no">02</span><b>2호점</b><small>지점 정보 준비 중</small>
     </button>
+    <p class="br-hint">지점을 선택하면 이벤트 · 시설 · 선생님 정보를 볼 수 있어요</p>
   </div>
 
 </header>
@@ -1049,7 +1072,7 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
 <!-- =====================================================================
      BRANCH 1 — 1호점 시작
      ===================================================================== -->
-<div class="branch-head wrap" id="b1-top" data-panel="1">
+<div class="branch-head wrap" id="b1-top" data-panel="1" hidden>
   <span class="bh-no">BRANCH 01</span>
   <h2 class="bh-title">Focus Fitness 1호점</h2>
   <p class="bh-sub">전북 전주시 완산구 효자로 92, 2층 · 전주대 구정문 삼성프라자 건너편</p>
@@ -1059,7 +1082,7 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
      EVENTS / 진행 중인 이벤트
      ✏️ 각 카드의 tag / period(기간) / 제목 / 설명을 수정하세요.
      ===================================================================== -->
-<section data-panel="1" class="section events wrap" id="events">
+<section data-panel="1" hidden class="section events wrap" id="events">
   <div class="section-head ev-head">
     <span class="eyebrow">Now On — 진행 중인 이벤트</span>
     <h2>지금, 포커스의 혜택</h2>
@@ -1100,7 +1123,7 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
      ✏️ 각 시설의 이름(name) / 설명(spec) 을 수정하세요. 사진을 넣으려면
         .photo 안의 <span class="mono"> 를 <img src="주소"> 로 바꾸면 됩니다.
      ===================================================================== -->
-<section data-panel="1" class="section coaches fac-sec" id="facilities" style="background:var(--bg);">
+<section data-panel="1" hidden class="section coaches fac-sec" id="facilities" style="background:var(--bg);">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">01 — Facilities</span>
@@ -1207,7 +1230,7 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
         사진을 넣으려면 .photo 안의 <span class="mono"> 를
         <img src="사진주소" alt="이름"> 로 교체하면 됩니다.
      ===================================================================== -->
-<section data-panel="1" class="section coaches" id="coaches">
+<section data-panel="1" hidden class="section coaches" id="coaches">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">02 — Coaches</span>
@@ -1358,7 +1381,7 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
 <!-- =====================================================================
      BRANCH 2 — 2호점 시작
      ===================================================================== -->
-<div class="branch-head wrap" id="b2-top" data-panel="2">
+<div class="branch-head wrap" id="b2-top" data-panel="2" hidden>
   <span class="bh-no">BRANCH 02</span>
   <h2 class="bh-title">Focus Fitness 2호점</h2>
   <p class="bh-sub">지점 정보 준비 중 · 주소와 오픈 소식은 곧 안내드립니다</p>
@@ -1367,7 +1390,7 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
 <!-- =====================================================================
      2호점 EVENTS (자리만 잡아 둔 구도)
      ===================================================================== -->
-<section data-panel="2" class="section events wrap" id="b2-events">
+<section data-panel="2" hidden class="section events wrap" id="b2-events">
   <div class="section-head ev-head">
     <span class="eyebrow">Now On — 진행 중인 이벤트</span>
     <h2>지금, 포커스의 혜택</h2>
@@ -1393,7 +1416,7 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
 <!-- =====================================================================
      2호점 FACILITIES
      ===================================================================== -->
-<section data-panel="2" class="section coaches fac-sec" id="b2-facilities" style="background:var(--bg);">
+<section data-panel="2" hidden class="section coaches fac-sec" id="b2-facilities" style="background:var(--bg);">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">01 — Facilities</span>
@@ -1459,7 +1482,7 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
 <!-- =====================================================================
      2호점 COACHES
      ===================================================================== -->
-<section data-panel="2" class="section coaches" id="b2-coaches">
+<section data-panel="2" hidden class="section coaches" id="b2-coaches">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">02 — Coaches</span>
@@ -1518,7 +1541,7 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
      WHY FOCUS / 차별점 (1·2호점 공통)
      ✏️ 가치 3개 · 프로그램 · QR · 앱 설명을 수정하세요.
      ===================================================================== -->
-<section class="section philo why wrap" id="why">
+<section class="section philo why wrap" id="why" data-panel="any" hidden>
   <div class="section-head">
     <span class="eyebrow">03 — Why Focus</span>
     <h2>포커스가 다른 이유</h2>
@@ -1679,15 +1702,24 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
           <div class="qr-box"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4KPHN2ZyB3aWR0aD0iMzdtbSIgaGVpZ2h0PSIzN21tIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAzNyAzNyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMiwySDNWM0gyek0zLDJINFYzSDN6TTQsMkg1VjNINHpNNSwySDZWM0g1ek02LDJIN1YzSDZ6TTcsMkg4VjNIN3pNOCwySDlWM0g4ek0xMCwySDExVjNIMTB6TTEyLDJIMTNWM0gxMnpNMTMsMkgxNFYzSDEzek0xNCwySDE1VjNIMTR6TTE2LDJIMTdWM0gxNnpNMTcsMkgxOFYzSDE3ek0xOCwySDE5VjNIMTh6TTE5LDJIMjBWM0gxOXpNMjAsMkgyMVYzSDIwek0yMiwySDIzVjNIMjJ6TTI1LDJIMjZWM0gyNXpNMjYsMkgyN1YzSDI2ek0yOCwySDI5VjNIMjh6TTI5LDJIMzBWM0gyOXpNMzAsMkgzMVYzSDMwek0zMSwySDMyVjNIMzF6TTMyLDJIMzNWM0gzMnpNMzMsMkgzNFYzSDMzek0zNCwySDM1VjNIMzR6TTIsM0gzVjRIMnpNOCwzSDlWNEg4ek0xMSwzSDEyVjRIMTF6TTEyLDNIMTNWNEgxMnpNMTMsM0gxNFY0SDEzek0xOSwzSDIwVjRIMTl6TTIxLDNIMjJWNEgyMXpNMjQsM0gyNVY0SDI0ek0yOCwzSDI5VjRIMjh6TTM0LDNIMzVWNEgzNHpNMiw0SDNWNUgyek00LDRINVY1SDR6TTUsNEg2VjVINXpNNiw0SDdWNUg2ek04LDRIOVY1SDh6TTExLDRIMTJWNUgxMXpNMTMsNEgxNFY1SDEzek0xNCw0SDE1VjVIMTR6TTE1LDRIMTZWNUgxNXpNMjEsNEgyMlY1SDIxek0yMyw0SDI0VjVIMjN6TTI0LDRIMjVWNUgyNHpNMjgsNEgyOVY1SDI4ek0zMCw0SDMxVjVIMzB6TTMxLDRIMzJWNUgzMXpNMzIsNEgzM1Y1SDMyek0zNCw0SDM1VjVIMzR6TTIsNUgzVjZIMnpNNCw1SDVWNkg0ek01LDVINlY2SDV6TTYsNUg3VjZINnpNOCw1SDlWNkg4ek0xMCw1SDExVjZIMTB6TTExLDVIMTJWNkgxMXpNMTIsNUgxM1Y2SDEyek0xMyw1SDE0VjZIMTN6TTE0LDVIMTVWNkgxNHpNMTYsNUgxN1Y2SDE2ek0xNyw1SDE4VjZIMTd6TTE5LDVIMjBWNkgxOXpNMjAsNUgyMVY2SDIwek0yMiw1SDIzVjZIMjJ6TTI1LDVIMjZWNkgyNXpNMjgsNUgyOVY2SDI4ek0zMCw1SDMxVjZIMzB6TTMxLDVIMzJWNkgzMXpNMzIsNUgzM1Y2SDMyek0zNCw1SDM1VjZIMzR6TTIsNkgzVjdIMnpNNCw2SDVWN0g0ek01LDZINlY3SDV6TTYsNkg3VjdINnpNOCw2SDlWN0g4ek0xMCw2SDExVjdIMTB6TTE0LDZIMTVWN0gxNHpNMTYsNkgxN1Y3SDE2ek0xOSw2SDIwVjdIMTl6TTIwLDZIMjFWN0gyMHpNMjEsNkgyMlY3SDIxek0yMiw2SDIzVjdIMjJ6TTIzLDZIMjRWN0gyM3pNMjUsNkgyNlY3SDI1ek0yOCw2SDI5VjdIMjh6TTMwLDZIMzFWN0gzMHpNMzEsNkgzMlY3SDMxek0zMiw2SDMzVjdIMzJ6TTM0LDZIMzVWN0gzNHpNMiw3SDNWOEgyek04LDdIOVY4SDh6TTEwLDdIMTFWOEgxMHpNMTIsN0gxM1Y4SDEyek0xNSw3SDE2VjhIMTV6TTE2LDdIMTdWOEgxNnpNMTgsN0gxOVY4SDE4ek0xOSw3SDIwVjhIMTl6TTIxLDdIMjJWOEgyMXpNMjQsN0gyNVY4SDI0ek0yNiw3SDI3VjhIMjZ6TTI4LDdIMjlWOEgyOHpNMzQsN0gzNVY4SDM0ek0yLDhIM1Y5SDJ6TTMsOEg0VjlIM3pNNCw4SDVWOUg0ek01LDhINlY5SDV6TTYsOEg3VjlINnpNNyw4SDhWOUg3ek04LDhIOVY5SDh6TTEwLDhIMTFWOUgxMHpNMTIsOEgxM1Y5SDEyek0xNCw4SDE1VjlIMTR6TTE2LDhIMTdWOUgxNnpNMTgsOEgxOVY5SDE4ek0yMCw4SDIxVjlIMjB6TTIyLDhIMjNWOUgyMnpNMjQsOEgyNVY5SDI0ek0yNiw4SDI3VjlIMjZ6TTI4LDhIMjlWOUgyOHpNMjksOEgzMFY5SDI5ek0zMCw4SDMxVjlIMzB6TTMxLDhIMzJWOUgzMXpNMzIsOEgzM1Y5SDMyek0zMyw4SDM0VjlIMzN6TTM0LDhIMzVWOUgzNHpNMTAsOUgxMVYxMEgxMHpNMTEsOUgxMlYxMEgxMXpNMTIsOUgxM1YxMEgxMnpNMTYsOUgxN1YxMEgxNnpNMTcsOUgxOFYxMEgxN3pNMTgsOUgxOVYxMEgxOHpNMTksOUgyMFYxMEgxOXpNMjMsOUgyNFYxMEgyM3pNMjYsOUgyN1YxMEgyNnpNMiwxMEgzVjExSDJ6TTYsMTBIN1YxMUg2ek04LDEwSDlWMTFIOHpNOSwxMEgxMFYxMUg5ek0xMCwxMEgxMVYxMUgxMHpNMTIsMTBIMTNWMTFIMTJ6TTEzLDEwSDE0VjExSDEzek0xOSwxMEgyMFYxMUgxOXpNMjEsMTBIMjJWMTFIMjF6TTIzLDEwSDI0VjExSDIzek0yNCwxMEgyNVYxMUgyNHpNMjUsMTBIMjZWMTFIMjV6TTI3LDEwSDI4VjExSDI3ek0yOCwxMEgyOVYxMUgyOHpNMjksMTBIMzBWMTFIMjl6TTMwLDEwSDMxVjExSDMwek0zMSwxMEgzMlYxMUgzMXpNMzQsMTBIMzVWMTFIMzR6TTQsMTFINVYxMkg0ek01LDExSDZWMTJINXpNNiwxMUg3VjEySDZ6TTcsMTFIOFYxMkg3ek0xNSwxMUgxNlYxMkgxNXpNMTcsMTFIMThWMTJIMTd6TTE4LDExSDE5VjEySDE4ek0yMCwxMUgyMVYxMkgyMHpNMjUsMTFIMjZWMTJIMjV6TTI3LDExSDI4VjEySDI3ek0zMSwxMUgzMlYxMkgzMXpNMzIsMTFIMzNWMTJIMzJ6TTIsMTJIM1YxM0gyek00LDEySDVWMTNINHpNNywxMkg4VjEzSDd6TTgsMTJIOVYxM0g4ek05LDEySDEwVjEzSDl6TTExLDEySDEyVjEzSDExek0xNywxMkgxOFYxM0gxN3pNMTksMTJIMjBWMTNIMTl6TTIyLDEySDIzVjEzSDIyek0yMywxMkgyNFYxM0gyM3pNMjUsMTJIMjZWMTNIMjV6TTI2LDEySDI3VjEzSDI2ek0zMSwxMkgzMlYxM0gzMXpNMzMsMTJIMzRWMTNIMzN6TTIsMTNIM1YxNEgyek00LDEzSDVWMTRINHpNNSwxM0g2VjE0SDV6TTExLDEzSDEyVjE0SDExek0xMiwxM0gxM1YxNEgxMnpNMTMsMTNIMTRWMTRIMTN6TTE0LDEzSDE1VjE0SDE0ek0xNiwxM0gxN1YxNEgxNnpNMTcsMTNIMThWMTRIMTd6TTE5LDEzSDIwVjE0SDE5ek0yMCwxM0gyMVYxNEgyMHpNMjEsMTNIMjJWMTRIMjF6TTIzLDEzSDI0VjE0SDIzek0yNSwxM0gyNlYxNEgyNXpNMjYsMTNIMjdWMTRIMjZ6TTI4LDEzSDI5VjE0SDI4ek0zMywxM0gzNFYxNEgzM3pNMiwxNEgzVjE1SDJ6TTYsMTRIN1YxNUg2ek03LDE0SDhWMTVIN3pNOCwxNEg5VjE1SDh6TTksMTRIMTBWMTVIOXpNMTAsMTRIMTFWMTVIMTB6TTEyLDE0SDEzVjE1SDEyek0xMywxNEgxNFYxNUgxM3pNMTQsMTRIMTVWMTVIMTR6TTE1LDE0SDE2VjE1SDE1ek0xNiwxNEgxN1YxNUgxNnpNMTcsMTRIMThWMTVIMTd6TTIwLDE0SDIxVjE1SDIwek0yMSwxNEgyMlYxNUgyMXpNMjIsMTRIMjNWMTVIMjJ6TTIzLDE0SDI0VjE1SDIzek0yNCwxNEgyNVYxNUgyNHpNMjYsMTRIMjdWMTVIMjZ6TTI4LDE0SDI5VjE1SDI4ek0yOSwxNEgzMFYxNUgyOXpNMzAsMTRIMzFWMTVIMzB6TTMxLDE0SDMyVjE1SDMxek0zNCwxNEgzNVYxNUgzNHpNMiwxNUgzVjE2SDJ6TTUsMTVINlYxNkg1ek05LDE1SDEwVjE2SDl6TTExLDE1SDEyVjE2SDExek0xNCwxNUgxNVYxNkgxNHpNMTUsMTVIMTZWMTZIMTV6TTE4LDE1SDE5VjE2SDE4ek0yMSwxNUgyMlYxNkgyMXpNMjQsMTVIMjVWMTZIMjR6TTI1LDE1SDI2VjE2SDI1ek0yNiwxNUgyN1YxNkgyNnpNMjcsMTVIMjhWMTZIMjd6TTI5LDE1SDMwVjE2SDI5ek0zMiwxNUgzM1YxNkgzMnpNMiwxNkgzVjE3SDJ6TTMsMTZINFYxN0gzek00LDE2SDVWMTdINHpNNSwxNkg2VjE3SDV6TTYsMTZIN1YxN0g2ek04LDE2SDlWMTdIOHpNMTAsMTZIMTFWMTdIMTB6TTExLDE2SDEyVjE3SDExek0xMiwxNkgxM1YxN0gxMnpNMTQsMTZIMTVWMTdIMTR6TTE2LDE2SDE3VjE3SDE2ek0xOCwxNkgxOVYxN0gxOHpNMjAsMTZIMjFWMTdIMjB6TTIxLDE2SDIyVjE3SDIxek0yNSwxNkgyNlYxN0gyNXpNMjYsMTZIMjdWMTdIMjZ6TTI3LDE2SDI4VjE3SDI3ek0yOCwxNkgyOVYxN0gyOHpNMzIsMTZIMzNWMTdIMzJ6TTMzLDE2SDM0VjE3SDMzek0yLDE3SDNWMThIMnpNNCwxN0g1VjE4SDR6TTUsMTdINlYxOEg1ek03LDE3SDhWMThIN3pNMTAsMTdIMTFWMThIMTB6TTExLDE3SDEyVjE4SDExek0xMywxN0gxNFYxOEgxM3pNMTUsMTdIMTZWMThIMTV6TTE5LDE3SDIwVjE4SDE5ek0yMSwxN0gyMlYxOEgyMXpNMjIsMTdIMjNWMThIMjJ6TTIzLDE3SDI0VjE4SDIzek0yNCwxN0gyNVYxOEgyNHpNMjcsMTdIMjhWMThIMjd6TTI4LDE3SDI5VjE4SDI4ek0zLDE4SDRWMTlIM3pNNCwxOEg1VjE5SDR6TTUsMThINlYxOUg1ek02LDE4SDdWMTlINnpNNywxOEg4VjE5SDd6TTgsMThIOVYxOUg4ek05LDE4SDEwVjE5SDl6TTExLDE4SDEyVjE5SDExek0xMiwxOEgxM1YxOUgxMnpNMTUsMThIMTZWMTlIMTV6TTE2LDE4SDE3VjE5SDE2ek0xNywxOEgxOFYxOUgxN3pNMTksMThIMjBWMTlIMTl6TTIzLDE4SDI0VjE5SDIzek0yNCwxOEgyNVYxOUgyNHpNMjgsMThIMjlWMTlIMjh6TTMwLDE4SDMxVjE5SDMwek0zMSwxOEgzMlYxOUgzMXpNMzMsMThIMzRWMTlIMzN6TTMsMTlINFYyMEgzek01LDE5SDZWMjBINXpNNiwxOUg3VjIwSDZ6TTcsMTlIOFYyMEg3ek05LDE5SDEwVjIwSDl6TTEyLDE5SDEzVjIwSDEyek0xMywxOUgxNFYyMEgxM3pNMTUsMTlIMTZWMjBIMTV6TTE3LDE5SDE4VjIwSDE3ek0xOSwxOUgyMFYyMEgxOXpNMjAsMTlIMjFWMjBIMjB6TTI1LDE5SDI2VjIwSDI1ek0yNywxOUgyOFYyMEgyN3pNMzEsMTlIMzJWMjBIMzF6TTMyLDE5SDMzVjIwSDMyek0zMywxOUgzNFYyMEgzM3pNMiwyMEgzVjIxSDJ6TTgsMjBIOVYyMUg4ek05LDIwSDEwVjIxSDl6TTEwLDIwSDExVjIxSDEwek0xMSwyMEgxMlYyMUgxMXpNMTIsMjBIMTNWMjFIMTJ6TTE3LDIwSDE4VjIxSDE3ek0yMCwyMEgyMVYyMUgyMHpNMjIsMjBIMjNWMjFIMjJ6TTI1LDIwSDI2VjIxSDI1ek0yNiwyMEgyN1YyMUgyNnpNMjgsMjBIMjlWMjFIMjh6TTI5LDIwSDMwVjIxSDI5ek0zMSwyMEgzMlYyMUgzMXpNMzMsMjBIMzRWMjFIMzN6TTMsMjFINFYyMkgzek00LDIxSDVWMjJINHpNNSwyMUg2VjIySDV6TTYsMjFIN1YyMkg2ek0xMCwyMUgxMVYyMkgxMHpNMTEsMjFIMTJWMjJIMTF6TTEyLDIxSDEzVjIySDEyek0xMywyMUgxNFYyMkgxM3pNMTQsMjFIMTVWMjJIMTR6TTE2LDIxSDE3VjIySDE2ek0xOCwyMUgxOVYyMkgxOHpNMjIsMjFIMjNWMjJIMjJ6TTIzLDIxSDI0VjIySDIzek0yNCwyMUgyNVYyMkgyNHpNMjcsMjFIMjhWMjJIMjd6TTI4LDIxSDI5VjIySDI4ek0yOSwyMUgzMFYyMkgyOXpNMzQsMjFIMzVWMjJIMzR6TTIsMjJIM1YyM0gyek0zLDIySDRWMjNIM3pNNCwyMkg1VjIzSDR6TTUsMjJINlYyM0g1ek02LDIySDdWMjNINnpNNywyMkg4VjIzSDd6TTgsMjJIOVYyM0g4ek05LDIySDEwVjIzSDl6TTExLDIySDEyVjIzSDExek0xMiwyMkgxM1YyM0gxMnpNMTMsMjJIMTRWMjNIMTN6TTE0LDIySDE1VjIzSDE0ek0xNSwyMkgxNlYyM0gxNXpNMTgsMjJIMTlWMjNIMTh6TTIxLDIySDIyVjIzSDIxek0yMywyMkgyNFYyM0gyM3pNMjgsMjJIMjlWMjNIMjh6TTMwLDIySDMxVjIzSDMwek0zMSwyMkgzMlYyM0gzMXpNMiwyM0gzVjI0SDJ6TTMsMjNINFYyNEgzek0xMiwyM0gxM1YyNEgxMnpNMTMsMjNIMTRWMjRIMTN6TTE1LDIzSDE2VjI0SDE1ek0xOSwyM0gyMFYyNEgxOXpNMjAsMjNIMjFWMjRIMjB6TTIxLDIzSDIyVjI0SDIxek0yMiwyM0gyM1YyNEgyMnpNMjMsMjNIMjRWMjRIMjN6TTI1LDIzSDI2VjI0SDI1ek0yNywyM0gyOFYyNEgyN3pNMjksMjNIMzBWMjRIMjl6TTMyLDIzSDMzVjI0SDMyek0zMywyM0gzNFYyNEgzM3pNNCwyNEg1VjI1SDR6TTYsMjRIN1YyNUg2ek03LDI0SDhWMjVIN3pNOCwyNEg5VjI1SDh6TTEyLDI0SDEzVjI1SDEyek0xMywyNEgxNFYyNUgxM3pNMTcsMjRIMThWMjVIMTd6TTIwLDI0SDIxVjI1SDIwek0yMiwyNEgyM1YyNUgyMnpNMjMsMjRIMjRWMjVIMjN6TTI0LDI0SDI1VjI1SDI0ek0yNSwyNEgyNlYyNUgyNXpNMjcsMjRIMjhWMjVIMjd6TTMyLDI0SDMzVjI1SDMyek0zMywyNEgzNFYyNUgzM3pNNCwyNUg1VjI2SDR6TTUsMjVINlYyNkg1ek02LDI1SDdWMjZINnpNMTEsMjVIMTJWMjZIMTF6TTEzLDI1SDE0VjI2SDEzek0xNywyNUgxOFYyNkgxN3pNMTgsMjVIMTlWMjZIMTh6TTE5LDI1SDIwVjI2SDE5ek0yMCwyNUgyMVYyNkgyMHpNMjMsMjVIMjRWMjZIMjN6TTI4LDI1SDI5VjI2SDI4ek0zMCwyNUgzMVYyNkgzMHpNMzEsMjVIMzJWMjZIMzF6TTIsMjZIM1YyN0gyek0zLDI2SDRWMjdIM3pNNCwyNkg1VjI3SDR6TTcsMjZIOFYyN0g3ek04LDI2SDlWMjdIOHpNOSwyNkgxMFYyN0g5ek0xMCwyNkgxMVYyN0gxMHpNMTEsMjZIMTJWMjdIMTF6TTEyLDI2SDEzVjI3SDEyek0xMywyNkgxNFYyN0gxM3pNMTQsMjZIMTVWMjdIMTR6TTE1LDI2SDE2VjI3SDE1ek0xOCwyNkgxOVYyN0gxOHpNMTksMjZIMjBWMjdIMTl6TTIxLDI2SDIyVjI3SDIxek0yMiwyNkgyM1YyN0gyMnpNMjMsMjZIMjRWMjdIMjN6TTI0LDI2SDI1VjI3SDI0ek0yNiwyNkgyN1YyN0gyNnpNMjcsMjZIMjhWMjdIMjd6TTI4LDI2SDI5VjI3SDI4ek0yOSwyNkgzMFYyN0gyOXpNMzAsMjZIMzFWMjdIMzB6TTMzLDI2SDM0VjI3SDMzek0zNCwyNkgzNVYyN0gzNHpNMTAsMjdIMTFWMjhIMTB6TTEyLDI3SDEzVjI4SDEyek0xNCwyN0gxNVYyOEgxNHpNMTcsMjdIMThWMjhIMTd6TTE4LDI3SDE5VjI4SDE4ek0yMCwyN0gyMVYyOEgyMHpNMjMsMjdIMjRWMjhIMjN6TTI0LDI3SDI1VjI4SDI0ek0yNiwyN0gyN1YyOEgyNnpNMzAsMjdIMzFWMjhIMzB6TTMyLDI3SDMzVjI4SDMyek0zMywyN0gzNFYyOEgzM3pNMiwyOEgzVjI5SDJ6TTMsMjhINFYyOUgzek00LDI4SDVWMjlINHpNNSwyOEg2VjI5SDV6TTYsMjhIN1YyOUg2ek03LDI4SDhWMjlIN3pNOCwyOEg5VjI5SDh6TTEwLDI4SDExVjI5SDEwek0xMSwyOEgxMlYyOUgxMXpNMTIsMjhIMTNWMjlIMTJ6TTE0LDI4SDE1VjI5SDE0ek0xNiwyOEgxN1YyOUgxNnpNMTcsMjhIMThWMjlIMTd6TTE5LDI4SDIwVjI5SDE5ek0yNiwyOEgyN1YyOUgyNnpNMjgsMjhIMjlWMjlIMjh6TTMwLDI4SDMxVjI5SDMwek0zMSwyOEgzMlYyOUgzMXpNMzMsMjhIMzRWMjlIMzN6TTIsMjlIM1YzMEgyek04LDI5SDlWMzBIOHpNMTMsMjlIMTRWMzBIMTN6TTE0LDI5SDE1VjMwSDE0ek0xNSwyOUgxNlYzMEgxNXpNMTYsMjlIMTdWMzBIMTZ6TTE3LDI5SDE4VjMwSDE3ek0xOSwyOUgyMFYzMEgxOXpNMjAsMjlIMjFWMzBIMjB6TTIxLDI5SDIyVjMwSDIxek0yMiwyOUgyM1YzMEgyMnpNMjMsMjlIMjRWMzBIMjN6TTI2LDI5SDI3VjMwSDI2ek0zMCwyOUgzMVYzMEgzMHpNMiwzMEgzVjMxSDJ6TTQsMzBINVYzMUg0ek01LDMwSDZWMzFINXpNNiwzMEg3VjMxSDZ6TTgsMzBIOVYzMUg4ek0xMCwzMEgxMVYzMUgxMHpNMTIsMzBIMTNWMzFIMTJ6TTE2LDMwSDE3VjMxSDE2ek0yMCwzMEgyMVYzMUgyMHpNMjIsMzBIMjNWMzFIMjJ6TTI2LDMwSDI3VjMxSDI2ek0yNywzMEgyOFYzMUgyN3pNMjgsMzBIMjlWMzFIMjh6TTI5LDMwSDMwVjMxSDI5ek0zMCwzMEgzMVYzMUgzMHpNMzEsMzBIMzJWMzFIMzF6TTM0LDMwSDM1VjMxSDM0ek0yLDMxSDNWMzJIMnpNNCwzMUg1VjMySDR6TTUsMzFINlYzMkg1ek02LDMxSDdWMzJINnpNOCwzMUg5VjMySDh6TTEyLDMxSDEzVjMySDEyek0xMywzMUgxNFYzMkgxM3pNMTQsMzFIMTVWMzJIMTR6TTE1LDMxSDE2VjMySDE1ek0xNiwzMUgxN1YzMkgxNnpNMTgsMzFIMTlWMzJIMTh6TTIxLDMxSDIyVjMySDIxek0yNSwzMUgyNlYzMkgyNXpNMjgsMzFIMjlWMzJIMjh6TTI5LDMxSDMwVjMySDI5ek0zMCwzMUgzMVYzMkgzMHpNMzEsMzFIMzJWMzJIMzF6TTIsMzJIM1YzM0gyek00LDMySDVWMzNINHpNNSwzMkg2VjMzSDV6TTYsMzJIN1YzM0g2ek04LDMySDlWMzNIOHpNMTEsMzJIMTJWMzNIMTF6TTEzLDMySDE0VjMzSDEzek0xNiwzMkgxN1YzM0gxNnpNMTgsMzJIMTlWMzNIMTh6TTIxLDMySDIyVjMzSDIxek0yMywzMkgyNFYzM0gyM3pNMjYsMzJIMjdWMzNIMjZ6TTI4LDMySDI5VjMzSDI4ek0yOSwzMkgzMFYzM0gyOXpNMzAsMzJIMzFWMzNIMzB6TTMxLDMySDMyVjMzSDMxek0zMiwzMkgzM1YzM0gzMnpNMiwzM0gzVjM0SDJ6TTgsMzNIOVYzNEg4ek0xMywzM0gxNFYzNEgxM3pNMTUsMzNIMTZWMzRIMTV6TTE2LDMzSDE3VjM0SDE2ek0xOSwzM0gyMFYzNEgxOXpNMjAsMzNIMjFWMzRIMjB6TTIxLDMzSDIyVjM0SDIxek0yMiwzM0gyM1YzNEgyMnpNMjMsMzNIMjRWMzRIMjN6TTI0LDMzSDI1VjM0SDI0ek0yNiwzM0gyN1YzNEgyNnpNMjcsMzNIMjhWMzRIMjd6TTIsMzRIM1YzNUgyek0zLDM0SDRWMzVIM3pNNCwzNEg1VjM1SDR6TTUsMzRINlYzNUg1ek02LDM0SDdWMzVINnpNNywzNEg4VjM1SDd6TTgsMzRIOVYzNUg4ek0xMCwzNEgxMVYzNUgxMHpNMTEsMzRIMTJWMzVIMTF6TTE0LDM0SDE1VjM1SDE0ek0xNywzNEgxOFYzNUgxN3pNMTgsMzRIMTlWMzVIMTh6TTE5LDM0SDIwVjM1SDE5ek0yMiwzNEgyM1YzNUgyMnpNMjMsMzRIMjRWMzVIMjN6TTI0LDM0SDI1VjM1SDI0ek0yNSwzNEgyNlYzNUgyNXpNMjYsMzRIMjdWMzVIMjZ6TTI4LDM0SDI5VjM1SDI4ek0zMSwzNEgzMlYzNUgzMXpNMzQsMzRIMzVWMzVIMzR6IiBmaWxsPSIjMDAwMDAwIiBmaWxsLW9wYWNpdHk9IjEiIGZpbGwtcnVsZT0ibm9uemVybyIgc3Ryb2tlPSJub25lIi8+PC9zdmc+" alt="포커스 앱 QR 코드"></div>
           <div class="qr-txt">
             <b>카메라로 QR을 찍어보세요</b>
-            <span>포커스 앱이 바로 열립니다.<br>홈 화면에 추가해 두면 앱처럼 쓸 수 있어요.</span>
+            <span>앱스토어 설치 없이 바로 열려요.<br>홈 화면에 추가하면 앱처럼 아이콘으로 쓸 수 있어요.</span>
             <a class="app-open" href="https://focus-fitness.focus-fitness.workers.dev/" target="_blank" rel="noopener">앱 열기 →</a>
           </div>
         </div>
         <ol class="app-steps">
-          <li><span class="no">1</span><div><b>QR 찍고 접속</b><span>휴대폰 기본 카메라로 QR을 비추면 됩니다.</span></div></li>
+          <li><span class="no">1</span><div><b>QR 찍고 접속</b><span>휴대폰 기본 카메라로 QR을 비추면 됩니다. 설치할 필요 없는 웹앱이에요.</span></div></li>
           <li><span class="no">2</span><div><b>회원가입 신청 → 트레이너 승인</b><span>처음이면 ‘회원가입’을 눌러 신청하세요. 담당 트레이너가 승인하면 로그인됩니다. 센터에서 받은 계정이 있으면 그걸로 바로 들어오세요.</span></div></li>
           <li><span class="no">3</span><div><b>첫 수업부터 자동 기록</b><span>담당 코치와 연결되어 일지 · 일정이 바로 쌓입니다.</span></div></li>
         </ol>
+        <!-- 홈 화면에 추가하는 법 -->
+        <div class="a2hs">
+          <b class="a2hs-t">📲 홈 화면에 앱처럼 추가하기</b>
+          <p class="a2hs-d">한 번만 해 두면 다음부터는 아이콘만 누르면 바로 열려요.</p>
+          <div class="a2hs-g">
+            <div><em>아이폰 · 사파리</em><ol><li>사파리로 앱 주소 열기</li><li>아래 <b>공유 버튼(⬆︎)</b> 누르기</li><li><b>‘홈 화면에 추가’</b> → <b>추가</b></li></ol></div>
+            <div><em>안드로이드 · 크롬</em><ol><li>크롬으로 앱 주소 열기</li><li>오른쪽 위 <b>점 세 개(⋮)</b> 누르기</li><li><b>‘홈 화면에 추가’</b> 또는 <b>‘앱 설치’</b> → <b>추가</b></li></ol></div>
+          </div>
+        </div>
         <p class="app-tip">🔑 비밀번호를 잊었다면 담당 선생님이나 센터에 말해 주세요. 임시 비밀번호로 바꿔 드려요.</p>
       </div>
     </div>
@@ -1698,7 +1730,7 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
      PRICING / 가격 안내
      ✏️ 실제 가격표는 아래 '가격표 모달'(#priceModal) 안에서 수정하세요.
      ===================================================================== -->
-<section data-panel="1" class="section pricing wrap" id="pricing">
+<section data-panel="1" hidden class="section pricing wrap" id="pricing">
   <div class="row2">
     <div>
       <span class="eyebrow" style="display:block;margin-bottom:22px;">04 — Pricing</span>
@@ -1717,7 +1749,7 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
      VISIT / 안내 · 오시는 길
      ✏️ 운영시간 · 주소 · 전화 · 인스타 값을 수정하세요.
      ===================================================================== -->
-<section data-panel="1" class="section info-sec" id="visit">
+<section data-panel="1" hidden class="section info-sec" id="visit">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">05 — Visit</span>
@@ -1761,7 +1793,7 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
      2호점 PRICING (상품 자리)
      ✏️ 각 줄의 상품명 / 금액을 채우세요.
      ===================================================================== -->
-<section data-panel="2" class="section pricing wrap" id="b2-pricing">
+<section data-panel="2" hidden class="section pricing wrap" id="b2-pricing">
   <span class="eyebrow" style="display:block;margin-bottom:22px;">04 — Pricing</span>
   <h2 class="section-head" style="margin:0 0 clamp(28px,4vw,44px);"><span style="font-family:var(--f-head);font-weight:800;font-size:clamp(28px,5vw,52px);line-height:1.08;letter-spacing:-.015em;">2호점 상품 안내</span></h2>
   <div class="ph-price">
@@ -1790,7 +1822,7 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
 <!-- =====================================================================
      2호점 VISIT
      ===================================================================== -->
-<section data-panel="2" class="section info-sec" id="b2-visit">
+<section data-panel="2" hidden class="section info-sec" id="b2-visit">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">05 — Visit</span>
@@ -1984,7 +2016,9 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
   function openPop(){ pop.hidden=false; requestAnimationFrame(function(){ pop.classList.add('open'); }); }
   function closePop(){ pop.classList.remove('open'); setTimeout(function(){ pop.hidden=true; }, 400); }
   if(pop){
-    if(!hide){ setTimeout(openPop, 650); }
+    /* 1호점을 처음 고를 때만 이벤트 팝업을 띄움 (2호점·첫 화면에서는 안 뜸) */
+    var shown=false;
+    window.__evPop=function(){ if(hide||shown) return; shown=true; setTimeout(openPop, 700); };
     pop.querySelectorAll('[data-evclose]').forEach(function(x){ x.addEventListener('click', closePop); });
     pop.querySelectorAll('[data-evgo]').forEach(function(x){ x.addEventListener('click', function(){
       closePop(); if(window.__setBranch) window.__setBranch('1'); var ev=document.getElementById('events');
@@ -2076,6 +2110,8 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click', function(e){
       var id=a.getAttribute('href').slice(1);
+      var br=/^(events|facilities|coaches|pricing|visit|why|programs|app)$/.test(id);
+      if(br && window.__branch && !window.__branch()) window.__setBranch('1');
       if(window.__branch && window.__branch()==='2' && /^(events|facilities|coaches|pricing|visit)$/.test(id)) id='b2-'+id;
       var el=id?document.getElementById(id):null;
       if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
@@ -2246,23 +2282,26 @@ initCoverflow('b2FacilityTrack','b2FacilityDots',{label:'시설', interval:3600}
 })();
 /* ── 지점 전환 (1호점 / 2호점) ── */
 (function(){
-  var cur='1';
+  var cur='';
   var fab=document.getElementById('fab'), fabHref=fab?fab.getAttribute('href'):'';
   function set(b, scroll){
     cur=b;
-    document.querySelectorAll('[data-panel]').forEach(function(el){ el.hidden = el.getAttribute('data-panel')!==b; });
+    document.querySelectorAll('[data-panel]').forEach(function(el){ var p=el.getAttribute('data-panel'); el.hidden = !(p===b || (p==='any' && b)); });
+    document.body.classList.toggle('no-branch', !b);
     document.querySelectorAll('.br-btn,.nb-btn').forEach(function(x){ var on=x.getAttribute('data-to')===b; x.classList.toggle('on',on); x.setAttribute('aria-selected',on?'true':'false'); });
     if(fab){ if(b==='1'){ fab.setAttribute('href',fabHref); fab.setAttribute('target','_blank'); } else { fab.setAttribute('href','#b2-visit'); fab.removeAttribute('target'); } }
-    try{ history.replaceState(null,'', b==='2' ? '#b2' : location.pathname+location.search); }catch(e){}
+    try{ history.replaceState(null,'', b ? '#b'+b : location.pathname+location.search); }catch(e){}
     window.dispatchEvent(new Event('resize'));
     if(scroll){ var t=document.getElementById('b'+b+'-top'); if(t) t.scrollIntoView({behavior:'smooth'}); }
+    if(b==='1' && window.__evPop) window.__evPop();
   }
-  window.__setBranch=function(b){ set(b,false); };
+  window.__setBranch=function(b){ set(b,false); if(b==='1' && window.__evPop) window.__evPop(); };
   window.__branch=function(){ return cur; };
   document.querySelectorAll('.br-btn').forEach(function(x){ x.addEventListener('click', function(){ set(x.getAttribute('data-to'), true); }); });
   document.querySelectorAll('.nb-btn').forEach(function(x){ x.addEventListener('click', function(){ set(x.getAttribute('data-to'), true); }); });
   if(fab) fab.addEventListener('click', function(e){ if(cur==='2'){ e.preventDefault(); var v=document.getElementById('b2-visit'); if(v) v.scrollIntoView({behavior:'smooth'}); } });
-  set(location.hash==='#b2' ? '2' : '1', false);
+  var h=location.hash; set(h==='#b2' ? '2' : (h==='#b1' ? '1' : ''), false);
+  if(cur==='1' && window.__evPop) window.__evPop();
 })();
 </script>
 
