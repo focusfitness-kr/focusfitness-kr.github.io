@@ -798,6 +798,7 @@ footer .copy{ color:var(--faint); font-size:12px; letter-spacing:.05em; }
 
 /* 한국어 줄바꿈: 단어 단위로 */
 body{ word-break:keep-all; overflow-wrap:break-word; }
+p, li, dd, dt, small, .fc-text, .ev-perk, .ev-note, .note{ text-wrap:pretty; }
 .hero .tag{ max-width:46ch; }
 @media (min-width:900px) and (max-height:960px){ .hero{ padding-top:84px; } .hero .titles{ margin-top:0; } .branch-switch{ margin-top:28px; } }
 /* ── 지점 선택 (히어로 아래) ── */
@@ -1014,6 +1015,14 @@ body.no-branch .fab{ display:none; }
 
 .price-tip b{ color:var(--muted); }
 
+
+/* ── 모바일 여백 정리: 섹션 사이 · 제목과 사진 사이 간격 축소 ── */
+@media (max-width:600px){
+  .section:not(.events){ padding-block:64px; }
+  .section-head{ margin-bottom:28px; }
+  .c-track .coach{ top:14px; }
+  .c-dots{ margin-top:18px; }
+}
 /* ── 블로그(시설 안내) 버튼 ── */
 .blog-btn{ display:inline-flex; align-items:center; gap:10px; margin-top:26px; padding:13px 20px; border-radius:30px;
   border:1px solid var(--line-2); color:var(--ink); background:transparent; cursor:pointer;
@@ -1777,7 +1786,7 @@ body.no-branch .fab{ display:none; }
   <div class="section-head">
     <span class="eyebrow">03 — Why Focus</span>
     <h2>포커스가 다른 이유</h2>
-    <p>운동이 일상이 되도록. 사람, 공간, 기록까지 한 곳에서 이어집니다.</p>
+    <p>운동이 일상이 되도록. 사람, 공간, 기록까지 한곳에서 이어집니다.</p>
   </div>
 
   <div class="cols">
@@ -2649,9 +2658,18 @@ function initCoverflow(trackId, dotsId, opt){
       c.dataset.rel=String(rel);
       c.classList.toggle('is-center', rel===0);
     }
+    fit();
     var wrap=document.getElementById(dotsId);
     if(wrap){ var cur=((idx%N)+N)%N, bs=wrap.children; for(var j=0;j<bs.length;j++) bs[j].className=(j===cur)?'active':''; }
   }
+  /* 모바일: 카드 높이에 맞춰 위아래 빈 공간을 줄임 */
+  function fit(){
+    if(window.innerWidth>600){ viewport.style.height=''; return; }
+    var mh=0; for(var k=0;k<N;k++){ mh=Math.max(mh, cards[k].offsetHeight); }
+    if(mh) viewport.style.height=(mh+28)+'px';
+  }
+  window.addEventListener('resize', function(){ fit(); });
+  window.addEventListener('load', function(){ fit(); });
   function go(d){ idx=(idx+d)%N; if(idx<0) idx+=N; place(); }
   function restart(){ clearInterval(timer); timer=setInterval(function(){ go(1); }, opt.interval||3400); }
   (function(){
@@ -2748,5 +2766,37 @@ initCoverflow('b2FacilityTrack','b2FacilityDots',{label:'시설', interval:3600}
 })();
 </script>
 
+
+<script>
+/* 모바일 가독성: 마지막 줄에 단어 하나만 남지 않게, 숫자+단위가 갈라지지 않게 */
+(function(){
+  var SEL='p, li, dd, small, .fc-text p, .ev-perk, .ev-lead, .bh-sub, .p-desc, .section-head p, .prog .body p, .a2hs li, .contact dd';
+  var NB='\u00a0';
+  function fixNode(t, isLast){
+    var v=t.nodeValue, o=v;
+    v=v.replace(/(\d+월) (\d+일)/g,'$1'+NB+'$2')
+       .replace(/(주|월|매달|최대|약|총|회당|개월당) (\d)/g,'$1'+NB+'$2')
+       .replace(/(\d+(?:회|개월|대|분|명|층|시간|주|일|원|평대|종)) (무료|전|후|이상|휴무|기준|권|제공|무료 주차)/g,'$1'+NB+'$2')
+       .replace(/ (수|것|때|곳|중|등|전|후|및)(?=[ .,]|$)/g, NB+'$1')
+       .replace(/(\S)수 (있|없)/g, '$1수'+NB+'$2')
+       .replace(/ (휴무|무료|운영|가능)(?=[ .,·]|$)/g, NB+'$1')
+       .replace(/ · /g, NB+'· ');
+    if(isLast){ v=v.replace(/ (\S{1,6})\s*$/, function(m,w){ return NB+w; }); }
+    if(v!==o) t.nodeValue=v;
+  }
+  function run(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      if(el.dataset.nb) return; el.dataset.nb='1';
+      var w=document.createTreeWalker(el, NodeFilter.SHOW_TEXT), list=[], n;
+      while((n=w.nextNode())) list.push(n);
+      list.forEach(function(t,i){
+        var after=t.nextSibling, last=(i===list.length-1) || (after && after.nodeName==='BR');
+        fixNode(t, last);
+      });
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+</script>
 </body>
 </html>
