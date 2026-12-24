@@ -2303,15 +2303,16 @@ initCoverflow('b2FacilityTrack','b2FacilityDots',{label:'시설', interval:3600}
   /* 주소로 바로 열기 (QR용)
      #b1 · #b2 : 지점 첫 부분 (1호점은 이벤트 팝업 표시)
      #b1-events · #b1-facilities · #b1-coaches · #b1-pricing · #b1-visit
-     #b2-events · #b2-facilities · #b2-coaches · #b2-pricing · #b2-visit : 그 칸으로 바로 이동 (팝업 없음) */
+     #b2-events · #b2-facilities · #b2-coaches · #b2-pricing · #b2-visit : 그 칸으로 바로 이동 (팝업 없음)
+     #b1-programs · #b2-programs (운동 프로그램) · #b1-app · #b2-app (회원관리 앱 안내) : 공통 칸 */
   /* QR 리더기 중에는 주소의 # 뒷부분을 지우는 것이 있어서 ?go= 형식도 받음 (예: ?go=b1-facilities) */
   var q=(location.search.match(/[?&]go=([\w-]+)/)||[])[1];
-  var h=q || location.hash.slice(1), m=h.match(/^b([12])(?:-(events|facilities|coaches|pricing|visit))?$/);
+  var h=q || location.hash.slice(1), m=h.match(/^b([12])(?:-(events|facilities|coaches|pricing|visit|programs|app))?$/);
   if(m && 'scrollRestoration' in history) history.scrollRestoration='manual';
   if(m){
     set(m[1], false);
     if(m[2]){
-      var target=document.getElementById(m[1]==='1' ? m[2] : 'b2-'+m[2]);
+      var shared=/^(programs|app)$/.test(m[2]), target=document.getElementById((m[1]==='1'||shared) ? m[2] : 'b2-'+m[2]);
       try{ history.replaceState(null,'', location.pathname+'#'+h); }catch(e){}
       if(target){
         var moved=false; ['touchstart','wheel'].forEach(function(ev){ window.addEventListener(ev, function(){ moved=true; }, {once:true, passive:true}); });
