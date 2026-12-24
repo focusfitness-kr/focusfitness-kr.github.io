@@ -2293,15 +2293,26 @@ initCoverflow('b2FacilityTrack','b2FacilityDots',{label:'시설', interval:3600}
     try{ history.replaceState(null,'', b ? '#b'+b : location.pathname+location.search); }catch(e){}
     window.dispatchEvent(new Event('resize'));
     if(scroll){ var t=document.getElementById('b'+b+'-top'); if(t) t.scrollIntoView({behavior:'smooth'}); }
-    if(b==='1' && window.__evPop) window.__evPop();
+    if(scroll && b==='1' && window.__evPop) window.__evPop();
   }
   window.__setBranch=function(b){ set(b,false); if(b==='1' && window.__evPop) window.__evPop(); };
   window.__branch=function(){ return cur; };
   document.querySelectorAll('.br-btn').forEach(function(x){ x.addEventListener('click', function(){ set(x.getAttribute('data-to'), true); }); });
   document.querySelectorAll('.nb-btn').forEach(function(x){ x.addEventListener('click', function(){ set(x.getAttribute('data-to'), true); }); });
   if(fab) fab.addEventListener('click', function(e){ if(cur==='2'){ e.preventDefault(); var v=document.getElementById('b2-visit'); if(v) v.scrollIntoView({behavior:'smooth'}); } });
-  var h=location.hash; set(h==='#b2' ? '2' : (h==='#b1' ? '1' : ''), false);
-  if(cur==='1' && window.__evPop) window.__evPop();
+  /* 주소로 바로 열기 (QR용)
+     #b1 · #b2 : 지점 첫 부분 (1호점은 이벤트 팝업 표시)
+     #b1-events · #b1-facilities · #b1-coaches · #b1-pricing · #b1-visit
+     #b2-events · #b2-facilities · #b2-coaches · #b2-pricing · #b2-visit : 그 칸으로 바로 이동 (팝업 없음) */
+  var h=location.hash.slice(1), m=h.match(/^b([12])(?:-(events|facilities|coaches|pricing|visit))?$/);
+  if(m){
+    set(m[1], false);
+    if(m[2]){
+      var target=document.getElementById(m[1]==='1' ? m[2] : 'b2-'+m[2]);
+      try{ history.replaceState(null,'', '#'+h); }catch(e){}
+      if(target){ var go=function(){ target.scrollIntoView({behavior:'auto'}); }; requestAnimationFrame(go); setTimeout(go, 400); window.addEventListener('load', go); }
+    } else if(m[1]==='1' && window.__evPop){ window.__evPop(); }
+  } else { set('', false); }
 })();
 </script>
 
