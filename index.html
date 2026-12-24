@@ -1003,10 +1003,6 @@ body.no-branch .fab{ display:none; }
 @media (max-width:600px){ .a2hs-g{ grid-template-columns:1fr; } .a2hs{ padding:16px; } }
 
 
-/* 2호점 가격 요약 */
-.b2-quick{ list-style:none; margin:20px 0 0; padding:0; display:grid; gap:0; max-width:420px; border-top:1px solid var(--line); }
-.b2-quick li{ display:flex; justify-content:space-between; gap:12px; padding:12px 2px; border-bottom:1px solid var(--line); font-size:14px; color:var(--muted); }
-.b2-quick b{ color:var(--ink); font-family:var(--f-head); font-weight:700; font-variant-numeric:tabular-nums; }
 .price-tip b{ color:var(--muted); }
 
 /* ── 블로그(시설 안내) 버튼 ── */
@@ -1068,7 +1064,7 @@ body.no-branch .fab{ display:none; }
       <span class="br-no">01</span><b>1호점</b><small>전주대 구정문 · 효자로</small>
     </button>
     <button type="button" class="br-btn" role="tab" aria-selected="false" data-to="2">
-      <span class="br-no">02</span><b>2호점</b><small>지점 정보 준비 중</small>
+      <span class="br-no">02</span><b>2호점</b><small>혁신도시 · 기지로</small>
     </button>
     <p class="br-hint">지점을 선택하면 이벤트 · 시설 · 선생님 정보를 볼 수 있어요</p>
   </div>
@@ -1391,7 +1387,7 @@ body.no-branch .fab{ display:none; }
 <div class="branch-head wrap" id="b2-top" data-panel="2" hidden>
   <span class="bh-no">BRANCH 02</span>
   <h2 class="bh-title">Focus Fitness 2호점</h2>
-  <p class="bh-sub">지점 정보 준비 중 · 주소와 오픈 소식은 곧 안내드립니다</p>
+  <p class="bh-sub">혁신도시점 · 전북 전주시 덕진구 기지로 66, 7층</p>
 </div>
 
 <!-- =====================================================================
@@ -1706,7 +1702,8 @@ body.no-branch .fab{ display:none; }
   <!-- 프로그램 -->
   <div class="why-block" id="programs">
     <div class="why-sub"><span class="n">PROGRAMS</span><h3>당신에게 맞춘 네 가지 방식</h3></div>
-  <div class="prog-list">
+  <!-- 1호점 프로그램 -->
+  <div class="prog-list" data-panel="1" hidden>
     <div class="prog">
       <div class="idx">01</div>
       <div class="body">
@@ -1741,6 +1738,45 @@ body.no-branch .fab{ display:none; }
         <p>통증과 불균형을 다루는 회복 중심 프로그램.<br>교정 운동 · 인지 운동 · 기능운동을 병행합니다.</p>
       </div>
       <div class="meta">CORRECTIVE</div>
+    </div>
+  </div>
+
+  <!-- 2호점 프로그램 (2호점 가격표 상품 기준) -->
+  <div class="prog-list" data-panel="2" hidden>
+    <div class="prog">
+      <div class="idx">01</div>
+      <div class="body">
+        <h3>1:1 퍼스널 트레이닝</h3>
+        <p>목표와 체형에 맞춘 완전 맞춤 세션. 움직임 평가부터 운동 · 식단까지 담당 코치가 밀착 관리합니다.<br>10회당 헬스 · 운동복 · 락커 5주 무료.</p>
+      </div>
+      <div class="meta">50 MIN / SESSION</div>
+    </div>
+
+    <div class="prog">
+      <div class="idx">02</div>
+      <div class="body">
+        <h3>2:1 퍼스널 트레이닝</h3>
+        <p>친구 · 연인 · 가족과 함께하는 파트너 PT. 한 코치가 두 분의 자세와 강도를 각각 맞춰 드립니다.</p>
+      </div>
+      <div class="meta">2 PEOPLE</div>
+    </div>
+
+    <div class="prog">
+      <div class="idx">03</div>
+      <div class="body">
+        <h3>그룹 레슨 · 요가 · 바레</h3>
+        <p>그룹PT에 요가 · 바레 클래스까지 새로 더해졌어요. 근력 · 유연성 · 바른 자세를 함께 챙기는 그룹 레슨으로,<br>무제한 또는 주 3회 중 선택하고 기간만큼 헬스 이용권이 함께 제공됩니다.</p>
+      </div>
+      <div class="meta">UNLIMITED · 3× WEEK</div>
+    </div>
+  
+    <div class="prog">
+      <div class="idx">04</div>
+      <div class="body">
+        <h3>비기너 PT 스타트 패키지</h3>
+        <p>PT가 처음이라면 3회로 먼저 경험해 보세요. 상담 · 움직임 평가 · 기본 동작 지도까지 정규 수업과 같은 순서로 진행합니다.</p>
+      </div>
+      <div class="meta">3 SESSIONS</div>
     </div>
   </div>
   </div>
@@ -1934,15 +1970,10 @@ body.no-branch .fab{ display:none; }
       <h2 class="section-head" style="margin:0;">
         <span style="font-family:var(--f-head);font-weight:800;font-size:clamp(28px,5vw,52px);line-height:1.08;letter-spacing:-.015em;">투명한 가격,<br>숨은 비용 없이.</span>
       </h2>
-      <p class="note" style="margin-top:22px;">헬스부터 1:1 · 2:1 PT, 대표 · 점장 PT, 그룹 트레이닝까지. 목표에 맞는 2호점 이용권을 선택하세요.</p>
-      <ul class="b2-quick">
-        <li><span>헬스 1개월</span><b>100,000원</b></li>
-        <li><span>1:1 PT 10회</span><b>600,000원~</b></li>
-        <li><span>그룹 트레이닝</span><b>월 160,000원~</b></li>
-      </ul>
+      <p class="note" style="margin-top:22px;">멤버십부터 1:1 퍼스널 트레이닝까지, 목표에 맞는 이용권을 선택하세요. 헬스는 VAT 포함, PT · 그룹 레슨은 VAT 별도 금액입니다.</p>
     </div>
     <div class="cta-wrap">
-      <button class="btn" type="button" id="openPrice2">2호점 가격표 보러가기 →</button>
+      <button class="btn" type="button" id="openPrice2">가격표 보러가기 →</button>
     </div>
   </div>
 </section>
@@ -1955,19 +1986,36 @@ body.no-branch .fab{ display:none; }
     <div class="section-head">
       <span class="eyebrow">05 — Visit</span>
       <h2>포커스 피트니스 2호점</h2>
-      <p>주소와 운영 시간은 확정되는 대로 안내드립니다.</p>
+      <p>상담 예약 후 방문해 주세요. 첫 방문 시 체형 분석과 목표 상담을 함께 진행합니다.</p>
     </div>
+
     <div class="info-grid">
       <div class="contact">
         <dl>
-          <div class="row"><dt>Hours</dt><dd>준비 중</dd></div>
-          <div class="row"><dt>Address</dt><dd>준비 중</dd></div>
-          <div class="row"><dt>Contact</dt><dd>070-4046-8008<br><small>1호점 안내데스크에서 함께 안내해 드립니다</small></dd></div>
+          <div class="row">
+            <dt>Hours</dt>
+            <dd>평일 06:00 – 24:00 · 주말 09:00 – 19:00<br><small>공휴일 09:00 – 19:00 · 매달 1 · 3번째 일요일 정기 휴무 · 1월 1일 휴무</small></dd>
+          </div>
+          <div class="row">
+            <dt>Address</dt>
+            <dd>전북 전주시 덕진구 기지로 66, 7층<br><small>대방디엠시티 맞은편 · 스타벅스 옆 전북은행 건물 (스카이락빌딩 7층) · 지하 3층 3시간 무료 주차</small></dd>
+          </div>
+          <div class="row">
+            <dt>Contact</dt>
+            <dd>0507-1302-9704<br><small><a href="https://blog.naver.com/focus_fitness_hs" target="_blank" rel="noopener">blog.naver.com/focus_fitness_hs</a></small></dd>
+          </div>
+          <div class="row">
+            <dt>Instagram</dt>
+            <dd><a href="https://instagram.com/focus_fitness_2" target="_blank" rel="noopener">@focus_fitness_2</a></dd>
+          </div>
         </dl>
+        <!-- ✏️ 2호점 네이버 예약 링크 -->
+        <a class="btn" href="https://pcmap.place.naver.com/place/2000541530/ticket" target="_blank" rel="noopener">네이버로 상담 예약하기 →</a>
       </div>
+
       <div class="map">
         <span class="pin"></span>
-        <span class="cap">Focus Fitness · 2nd</span>
+        <span class="cap">Focus Fitness · Hyeoksin</span>
       </div>
     </div>
   </div>
@@ -2113,7 +2161,7 @@ body.no-branch .fab{ display:none; }
     <button class="close" type="button" aria-label="닫기" data-close>✕</button>
     <span class="lbl" style="display:block;font-family:var(--f-label);font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);margin-bottom:16px;">Pricing · 2호점</span>
     <h3 class="name" id="priceTitle2" style="font-family:var(--f-head);font-weight:800;font-size:clamp(24px,4vw,34px);margin:0;">2호점 가격 안내</h3>
-    <p class="price-note">헬스 이용권은 VAT 포함가, PT · 그룹 트레이닝은 VAT 10% 별도 금액입니다 (괄호 금액은 VAT 포함). 자세한 내용은 상담 시 안내드립니다.</p>
+    <p class="price-note">헬스 이용권은 VAT 포함가, PT · 그룹 레슨은 VAT 10% 별도 금액입니다 (괄호 금액은 VAT 포함). 자세한 내용은 상담 시 안내드립니다.</p>
 
     <div class="price-group">
       <span class="lbl">헬스 이용권 <span class="badge" style="border-color:var(--line-2);">VAT 포함</span></span>
@@ -2142,6 +2190,10 @@ body.no-branch .fab{ display:none; }
 
     <div class="price-group">
       <span class="lbl">1:1 퍼스널 트레이닝 <span class="badge" style="border-color:var(--line-2);">VAT 별도</span></span>
+      <div class="price-row">
+        <div><div class="p-name">비기너 PT 스타트 패키지</div><div class="p-desc">3회 · PT가 처음인 분 체험용</div></div>
+        <div class="p-amt">99,000<small>원</small></div>
+      </div>
       <div class="price-row">
         <div><div class="p-name">10회</div><div class="p-desc">VAT 포함 660,000원 · 회당 60,000원</div></div>
         <div class="p-amt">600,000<small>원</small></div>
@@ -2183,24 +2235,7 @@ body.no-branch .fab{ display:none; }
     </div>
 
     <div class="price-group">
-      <span class="lbl">대표 · 점장 1:1 PT <span class="badge" style="border-color:var(--line-2);">VAT 별도</span></span>
-      <div class="price-row">
-        <div><div class="p-name">10회</div><div class="p-desc">VAT 포함 770,000원 · 회당 70,000원</div></div>
-        <div class="p-amt">700,000<small>원</small></div>
-      </div>
-      <div class="price-row">
-        <div><div class="p-name">20회</div><div class="p-desc">VAT 포함 1,430,000원 · 회당 65,000원</div></div>
-        <div class="p-amt">1,300,000<small>원</small></div>
-      </div>
-      <div class="price-row">
-        <div><div class="p-name">30회</div><div class="p-desc">VAT 포함 1,980,000원 · 회당 60,000원</div></div>
-        <div class="p-amt">1,800,000<small>원</small></div>
-      </div>
-      <p class="price-tip">※ VAT 10% 별도 (카드 · 계좌 동일). 헬스 + 운동복 + 락커 10회당 5주 무료 제공. 대표 · 점장 2:1 PT는 별도 문의.</p>
-    </div>
-
-    <div class="price-group">
-      <span class="lbl">그룹 트레이닝 · 무제한 <span class="badge" style="border-color:var(--line-2);">VAT 별도</span></span>
+      <span class="lbl">그룹 레슨 · 무제한 <span class="badge" style="border-color:var(--line-2);">VAT 별도</span></span>
       <div class="price-row">
         <div><div class="p-name">1개월</div><div class="p-desc">VAT 포함 231,000원 · 10만원 상당 헬스권 제공</div></div>
         <div class="p-amt">210,000<small>원</small></div>
@@ -2213,11 +2248,11 @@ body.no-branch .fab{ display:none; }
         <div><div class="p-name">6개월</div><div class="p-desc">VAT 포함 1,056,000원 · 36만원 상당 헬스권 제공</div></div>
         <div class="p-amt">960,000<small>원</small></div>
       </div>
-      <p class="price-tip">※ 기간 동안 그룹 수업을 횟수 제한 없이 참여할 수 있습니다.</p>
+      <p class="price-tip">※ 그룹PT · 요가 · 바레 등 그룹 레슨을 기간 동안 횟수 제한 없이 참여할 수 있습니다.</p>
     </div>
 
     <div class="price-group">
-      <span class="lbl">그룹 트레이닝 · 주 3회 <span class="badge" style="border-color:var(--line-2);">VAT 별도</span></span>
+      <span class="lbl">그룹 레슨 · 주 3회 <span class="badge" style="border-color:var(--line-2);">VAT 별도</span></span>
       <div class="price-row">
         <div><div class="p-name">1개월</div><div class="p-desc">VAT 포함 176,000원 · 10만원 상당 헬스권 제공</div></div>
         <div class="p-amt">160,000<small>원</small></div>
@@ -2230,10 +2265,10 @@ body.no-branch .fab{ display:none; }
         <div><div class="p-name">6개월</div><div class="p-desc">VAT 포함 748,000원 · 36만원 상당 헬스권 제공</div></div>
         <div class="p-amt">680,000<small>원</small></div>
       </div>
-      <p class="price-tip">※ VAT 10% 별도 (카드 · 계좌 동일). 운동복 + 락커 개월당 각 1만원 (둘 다 이용 시 개월당 1.5만원).</p>
+      <p class="price-tip">※ 그룹PT · 요가 · 바레 중 주 3회까지 참여할 수 있습니다. VAT 10% 별도 (카드 · 계좌 동일). 운동복 + 락커 개월당 각 1만원 (둘 다 이용 시 개월당 1.5만원).</p>
     </div>
 
-    <a class="btn" href="#b2-visit" data-close>2호점 상담 · 위치 보기 →</a>
+    <a class="btn" href="https://pcmap.place.naver.com/place/2000541530/ticket" target="_blank" rel="noopener">네이버로 상담 예약하기 →</a>
   </div>
 </div>
 
@@ -2565,7 +2600,7 @@ initCoverflow('b2FacilityTrack','b2FacilityDots',{label:'시설', interval:3600}
     document.querySelectorAll('[data-panel]').forEach(function(el){ var p=el.getAttribute('data-panel'); el.hidden = !(p===b || (p==='any' && b)); });
     document.body.classList.toggle('no-branch', !b);
     document.querySelectorAll('.br-btn,.nb-btn').forEach(function(x){ var on=x.getAttribute('data-to')===b; x.classList.toggle('on',on); x.setAttribute('aria-selected',on?'true':'false'); });
-    if(fab){ if(b==='1'){ fab.setAttribute('href',fabHref); fab.setAttribute('target','_blank'); } else { fab.setAttribute('href','#b2-visit'); fab.removeAttribute('target'); } }
+    if(fab){ if(b==='1'){ fab.setAttribute('href',fabHref); fab.setAttribute('target','_blank'); } else { fab.setAttribute('href','https://pcmap.place.naver.com/place/2000541530/ticket'); fab.setAttribute('target','_blank'); } }
     try{ history.replaceState(null,'', b ? '#b'+b : location.pathname+location.search); }catch(e){}
     window.dispatchEvent(new Event('resize'));
     if(scroll){ var t=document.getElementById('b'+b+'-top'); if(t) t.scrollIntoView({behavior:'smooth'}); }
@@ -2575,7 +2610,6 @@ initCoverflow('b2FacilityTrack','b2FacilityDots',{label:'시설', interval:3600}
   window.__branch=function(){ return cur; };
   document.querySelectorAll('.br-btn').forEach(function(x){ x.addEventListener('click', function(){ set(x.getAttribute('data-to'), true); }); });
   document.querySelectorAll('.nb-btn').forEach(function(x){ x.addEventListener('click', function(){ set(x.getAttribute('data-to'), true); }); });
-  if(fab) fab.addEventListener('click', function(e){ if(cur==='2'){ e.preventDefault(); var v=document.getElementById('b2-visit'); if(v) v.scrollIntoView({behavior:'smooth'}); } });
   /* 주소로 바로 열기 (QR용)
      #b1 · #b2 : 지점 첫 부분 (1호점은 이벤트 팝업 표시)
      #b1-events · #b1-facilities · #b1-coaches · #b1-pricing · #b1-visit
