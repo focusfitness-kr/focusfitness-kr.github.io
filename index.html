@@ -1002,6 +1002,13 @@ body.no-branch .fab{ display:none; }
 .a2hs-g ol b{ color:var(--ink); font-weight:700; }
 @media (max-width:600px){ .a2hs-g{ grid-template-columns:1fr; } .a2hs{ padding:16px; } }
 
+
+/* 2호점 가격 요약 */
+.b2-quick{ list-style:none; margin:20px 0 0; padding:0; display:grid; gap:0; max-width:420px; border-top:1px solid var(--line); }
+.b2-quick li{ display:flex; justify-content:space-between; gap:12px; padding:12px 2px; border-bottom:1px solid var(--line); font-size:14px; color:var(--muted); }
+.b2-quick b{ color:var(--ink); font-family:var(--f-head); font-weight:700; font-variant-numeric:tabular-nums; }
+.price-tip b{ color:var(--muted); }
+
 /* ── 블로그(시설 안내) 버튼 ── */
 .blog-btn{ display:inline-flex; align-items:center; gap:10px; margin-top:26px; padding:13px 20px; border-radius:30px;
   border:1px solid var(--line-2); color:var(--ink); background:transparent; cursor:pointer;
@@ -1921,29 +1928,23 @@ body.no-branch .fab{ display:none; }
      ✏️ 각 줄의 상품명 / 금액을 채우세요.
      ===================================================================== -->
 <section data-panel="2" hidden class="section pricing wrap" id="b2-pricing">
-  <span class="eyebrow" style="display:block;margin-bottom:22px;">04 — Pricing</span>
-  <h2 class="section-head" style="margin:0 0 clamp(28px,4vw,44px);"><span style="font-family:var(--f-head);font-weight:800;font-size:clamp(28px,5vw,52px);line-height:1.08;letter-spacing:-.015em;">2호점 상품 안내</span></h2>
-  <div class="ph-price">
-    <div class="pp-group">
-      <span class="pp-lbl">Membership · 헬스</span>
-      <ul>
-        <li><span>헬스 1개월</span><b>준비 중</b></li>
-        <li><span>헬스 3개월</span><b>준비 중</b></li>
-        <li><span>헬스 6개월</span><b>준비 중</b></li>
-        <li><span>헬스 12개월</span><b>준비 중</b></li>
+  <div class="row2">
+    <div>
+      <span class="eyebrow" style="display:block;margin-bottom:22px;">04 — Pricing</span>
+      <h2 class="section-head" style="margin:0;">
+        <span style="font-family:var(--f-head);font-weight:800;font-size:clamp(28px,5vw,52px);line-height:1.08;letter-spacing:-.015em;">투명한 가격,<br>숨은 비용 없이.</span>
+      </h2>
+      <p class="note" style="margin-top:22px;">헬스부터 1:1 · 2:1 PT, 대표 · 점장 PT, 그룹 트레이닝까지. 목표에 맞는 2호점 이용권을 선택하세요.</p>
+      <ul class="b2-quick">
+        <li><span>헬스 1개월</span><b>100,000원</b></li>
+        <li><span>1:1 PT 10회</span><b>600,000원~</b></li>
+        <li><span>그룹 트레이닝</span><b>월 160,000원~</b></li>
       </ul>
     </div>
-    <div class="pp-group">
-      <span class="pp-lbl">Personal Training · PT</span>
-      <ul>
-        <li><span>1:1 PT 10회</span><b>준비 중</b></li>
-        <li><span>1:1 PT 20회</span><b>준비 중</b></li>
-        <li><span>1:1 PT 30회</span><b>준비 중</b></li>
-        <li><span>2:1 PT 20회 (1인)</span><b>준비 중</b></li>
-      </ul>
+    <div class="cta-wrap">
+      <button class="btn" type="button" id="openPrice2">2호점 가격표 보러가기 →</button>
     </div>
   </div>
-  <p class="note" style="margin-top:18px;">상품과 가격은 오픈 전 확정되면 안내드립니다.</p>
 </section>
 
 <!-- =====================================================================
@@ -2100,6 +2101,139 @@ body.no-branch .fab{ display:none; }
     </div>
 
     <a class="btn" href="https://pcmap.place.naver.com/place/1803526732/ticket?bk_query=%ED%8F%AC%EC%BB%A4%EC%8A%A4%ED%94%BC%ED%8A%B8%EB%8B%88%EC%8A%A4&entry=pll&fromPanelNum=2&timestamp=202609221340&locale=ko&svcName=map_pcv5&searchText=%ED%8F%AC%EC%BB%A4%EC%8A%A4%ED%94%BC%ED%8A%B8%EB%8B%88%EC%8A%A4" target="_blank" rel="noopener" style="margin-top:clamp(28px,4vw,38px);">상담 예약하기 →</a>
+  </div>
+</div>
+
+<!-- =====================================================================
+     2호점 가격표 모달 ✏️ 금액은 아래 price-row 에서 수정
+     ===================================================================== -->
+<div class="modal" id="priceModal2" role="dialog" aria-modal="true" aria-labelledby="priceTitle2" hidden>
+  <div class="scrim" data-close></div>
+  <div class="sheet-box">
+    <button class="close" type="button" aria-label="닫기" data-close>✕</button>
+    <span class="lbl" style="display:block;font-family:var(--f-label);font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);margin-bottom:16px;">Pricing · 2호점</span>
+    <h3 class="name" id="priceTitle2" style="font-family:var(--f-head);font-weight:800;font-size:clamp(24px,4vw,34px);margin:0;">2호점 가격 안내</h3>
+    <p class="price-note">헬스 이용권은 VAT 포함가, PT · 그룹 트레이닝은 VAT 10% 별도 금액입니다 (괄호 금액은 VAT 포함). 자세한 내용은 상담 시 안내드립니다.</p>
+
+    <div class="price-group">
+      <span class="lbl">헬스 이용권 <span class="badge" style="border-color:var(--line-2);">VAT 포함</span></span>
+      <div class="price-row">
+        <div><div class="p-name">일일권</div><div class="p-desc">정가 25,000원</div></div>
+        <div class="p-amt">17,000<small>원</small></div>
+      </div>
+      <div class="price-row">
+        <div><div class="p-name">1개월</div></div>
+        <div class="p-amt">100,000<small>원</small></div>
+      </div>
+      <div class="price-row">
+        <div><div class="p-name">3개월</div><div class="p-desc">정가 210,000원 · 월 약 63,000원</div></div>
+        <div class="p-amt">190,000<small>원</small></div>
+      </div>
+      <div class="price-row pop">
+        <div><div class="p-name">6개월 <span class="badge">Best</span></div><div class="p-desc">정가 360,000원 · 월 55,000원</div></div>
+        <div class="p-amt">330,000<small>원</small></div>
+      </div>
+      <div class="price-row">
+        <div><div class="p-name">12개월</div><div class="p-desc">정가 540,000원 · 월 약 41,000원</div></div>
+        <div class="p-amt">490,000<small>원</small></div>
+      </div>
+      <p class="price-tip">※ 특별 할인가는 <b>네이버 포토리뷰</b> 작성 시 적용됩니다. 운동복 · 락커는 개월당 각 1만원 (둘 다 이용 시 개월당 1.5만원).</p>
+    </div>
+
+    <div class="price-group">
+      <span class="lbl">1:1 퍼스널 트레이닝 <span class="badge" style="border-color:var(--line-2);">VAT 별도</span></span>
+      <div class="price-row">
+        <div><div class="p-name">10회</div><div class="p-desc">VAT 포함 660,000원 · 회당 60,000원</div></div>
+        <div class="p-amt">600,000<small>원</small></div>
+      </div>
+      <div class="price-row pop">
+        <div><div class="p-name">20회 <span class="badge">Best</span></div><div class="p-desc">VAT 포함 1,260,000원 · 회당 57,500원</div></div>
+        <div class="p-amt">1,150,000<small>원</small></div>
+      </div>
+      <div class="price-row">
+        <div><div class="p-name">30회</div><div class="p-desc">VAT 포함 1,815,000원 · 회당 55,000원</div></div>
+        <div class="p-amt">1,650,000<small>원</small></div>
+      </div>
+      <div class="price-row">
+        <div><div class="p-name">40회</div><div class="p-desc">VAT 포함 2,200,000원 · 회당 50,000원</div></div>
+        <div class="p-amt">2,000,000<small>원</small></div>
+      </div>
+      <p class="price-tip">※ VAT 10% 별도 (카드 · 계좌 동일). 헬스 + 운동복 + 락커 10회당 5주 무료 제공.</p>
+    </div>
+
+    <div class="price-group">
+      <span class="lbl">2:1 퍼스널 트레이닝 <span class="badge" style="border-color:var(--line-2);">VAT 별도</span></span>
+      <div class="price-row">
+        <div><div class="p-name">10회</div><div class="p-desc">VAT 포함 495,000원</div></div>
+        <div class="p-amt">450,000<small>원</small></div>
+      </div>
+      <div class="price-row">
+        <div><div class="p-name">20회</div><div class="p-desc">VAT 포함 935,000원</div></div>
+        <div class="p-amt">850,000<small>원</small></div>
+      </div>
+      <div class="price-row">
+        <div><div class="p-name">30회</div><div class="p-desc">VAT 포함 1,320,000원</div></div>
+        <div class="p-amt">1,200,000<small>원</small></div>
+      </div>
+      <div class="price-row">
+        <div><div class="p-name">40회</div><div class="p-desc">VAT 포함 1,650,000원</div></div>
+        <div class="p-amt">1,500,000<small>원</small></div>
+      </div>
+      <p class="price-tip">※ VAT 10% 별도 (카드 · 계좌 동일). 헬스 + 운동복 + 락커 10회당 5주 무료 제공.</p>
+    </div>
+
+    <div class="price-group">
+      <span class="lbl">대표 · 점장 1:1 PT <span class="badge" style="border-color:var(--line-2);">VAT 별도</span></span>
+      <div class="price-row">
+        <div><div class="p-name">10회</div><div class="p-desc">VAT 포함 770,000원 · 회당 70,000원</div></div>
+        <div class="p-amt">700,000<small>원</small></div>
+      </div>
+      <div class="price-row">
+        <div><div class="p-name">20회</div><div class="p-desc">VAT 포함 1,430,000원 · 회당 65,000원</div></div>
+        <div class="p-amt">1,300,000<small>원</small></div>
+      </div>
+      <div class="price-row">
+        <div><div class="p-name">30회</div><div class="p-desc">VAT 포함 1,980,000원 · 회당 60,000원</div></div>
+        <div class="p-amt">1,800,000<small>원</small></div>
+      </div>
+      <p class="price-tip">※ VAT 10% 별도 (카드 · 계좌 동일). 헬스 + 운동복 + 락커 10회당 5주 무료 제공. 대표 · 점장 2:1 PT는 별도 문의.</p>
+    </div>
+
+    <div class="price-group">
+      <span class="lbl">그룹 트레이닝 · 무제한 <span class="badge" style="border-color:var(--line-2);">VAT 별도</span></span>
+      <div class="price-row">
+        <div><div class="p-name">1개월</div><div class="p-desc">VAT 포함 231,000원 · 10만원 상당 헬스권 제공</div></div>
+        <div class="p-amt">210,000<small>원</small></div>
+      </div>
+      <div class="price-row">
+        <div><div class="p-name">3개월</div><div class="p-desc">VAT 포함 594,000원 · 21만원 상당 헬스권 제공</div></div>
+        <div class="p-amt">540,000<small>원</small></div>
+      </div>
+      <div class="price-row">
+        <div><div class="p-name">6개월</div><div class="p-desc">VAT 포함 1,056,000원 · 36만원 상당 헬스권 제공</div></div>
+        <div class="p-amt">960,000<small>원</small></div>
+      </div>
+      <p class="price-tip">※ 기간 동안 그룹 수업을 횟수 제한 없이 참여할 수 있습니다.</p>
+    </div>
+
+    <div class="price-group">
+      <span class="lbl">그룹 트레이닝 · 주 3회 <span class="badge" style="border-color:var(--line-2);">VAT 별도</span></span>
+      <div class="price-row">
+        <div><div class="p-name">1개월</div><div class="p-desc">VAT 포함 176,000원 · 10만원 상당 헬스권 제공</div></div>
+        <div class="p-amt">160,000<small>원</small></div>
+      </div>
+      <div class="price-row">
+        <div><div class="p-name">3개월</div><div class="p-desc">VAT 포함 440,000원 · 21만원 상당 헬스권 제공</div></div>
+        <div class="p-amt">400,000<small>원</small></div>
+      </div>
+      <div class="price-row">
+        <div><div class="p-name">6개월</div><div class="p-desc">VAT 포함 748,000원 · 36만원 상당 헬스권 제공</div></div>
+        <div class="p-amt">680,000<small>원</small></div>
+      </div>
+      <p class="price-tip">※ VAT 10% 별도 (카드 · 계좌 동일). 운동복 + 락커 개월당 각 1만원 (둘 다 이용 시 개월당 1.5만원).</p>
+    </div>
+
+    <a class="btn" href="#b2-visit" data-close>2호점 상담 · 위치 보기 →</a>
   </div>
 </div>
 
@@ -2331,6 +2465,15 @@ body.no-branch .fab{ display:none; }
   if(openPrice) openPrice.addEventListener('click', showPrice);
   priceModal.querySelectorAll('[data-close]').forEach(function(x){ x.addEventListener('click', hidePrice); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !priceModal.hidden) hidePrice(); });
+  /* 2호점 가격표 */
+  (function(){
+    var m=document.getElementById('priceModal2'), op=document.getElementById('openPrice2'); if(!m||!op) return;
+    function show(){ m.hidden=false; requestAnimationFrame(function(){ m.classList.add('open'); }); document.body.style.overflow='hidden'; m.querySelector('.close').focus(); }
+    function hide(){ m.classList.remove('open'); document.body.style.overflow=''; setTimeout(function(){ m.hidden=true; },350); }
+    op.addEventListener('click', show);
+    m.querySelectorAll('[data-close]').forEach(function(x){ x.addEventListener('click', function(e){ var go=x.getAttribute('href'); hide(); if(go){ e.preventDefault(); var t=document.querySelector(go); if(t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); },360); } }); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !m.hidden) hide(); });
+  })();
 })();
 
 /* ── 원형(커버플로우) 캐러셀 공통 : 코치 · 시설 (1·2호점) ── */
