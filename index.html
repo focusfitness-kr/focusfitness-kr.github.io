@@ -2341,20 +2341,24 @@ body.no-branch .fab{ display:none; }
   var pop=document.getElementById('evpop');
   var KEY='ff_event_hide_day';   /* "오늘 하루 보지 않기": 오늘 날짜를 저장 */
   var today=new Date().toDateString();
-  var hide=false; try{ hide = localStorage.getItem(KEY)===today; }catch(e){}
+  var hidden={}; try{ hidden['1']=localStorage.getItem(KEY)===today; hidden['2']=localStorage.getItem(KEY+'2')===today; }catch(e){}
   function openPop(){ pop.hidden=false; requestAnimationFrame(function(){ pop.classList.add('open'); }); }
   function closePop(){ pop.classList.remove('open'); setTimeout(function(){ pop.hidden=true; }, 400); }
   if(pop){
-    /* 1호점을 처음 고를 때만 이벤트 팝업을 띄움 (2호점·첫 화면에서는 안 뜸) */
-    var shown=false;
-    window.__evPop=function(){ if(hide||shown) return; shown=true; setTimeout(openPop, 700); };
+    /* 지점을 처음 고를 때 그 지점의 이벤트 팝업을 띄움 (첫 화면에서는 안 뜸) */
+    var shown={}, cur='1', pImg=pop.querySelector('.poster-img img'), pLim=pop.querySelector('.pop-limit'), pBook=pop.querySelector('.cta-row a.cta');
+    var conf={'1':{img:pImg.src, alt:pImg.alt, lim:pLim.innerHTML, book:pBook.href, ev:'events'}};
+    var b2img=document.querySelector('#b2-events .ev-poster img'), b2book=document.querySelector('#b2-events .ev-btn.solid');
+    if(b2img) conf['2']={img:b2img.src, alt:b2img.alt, lim:'<b>2호점 신년 프로모션</b> · 헬스 월 3.9만 · PT 3회 9.9만', book:b2book?b2book.href:pBook.href, ev:'b2-events'};
+    window.__evPop=function(b){ b=b||'1'; var c=conf[b]; if(!c||hidden[b]||shown[b]) return; shown[b]=true;
+      setTimeout(function(){ cur=b; pImg.src=c.img; pImg.alt=c.alt; pLim.innerHTML=c.lim; pBook.href=c.book; openPop(); }, 700); };
     pop.querySelectorAll('[data-evclose]').forEach(function(x){ x.addEventListener('click', closePop); });
     pop.querySelectorAll('[data-evgo]').forEach(function(x){ x.addEventListener('click', function(){
-      closePop(); if(window.__setBranch) window.__setBranch('1'); var ev=document.getElementById('events');
+      closePop(); if(window.__setBranch) window.__setBranch(cur); var ev=document.getElementById(conf[cur].ev);
       if(ev) setTimeout(function(){ ev.scrollIntoView({behavior:'smooth'}); }, 250);
     }); });
     var t=document.getElementById('evToday');
-    if(t) t.addEventListener('click', function(){ try{ localStorage.setItem(KEY,today); }catch(e){} closePop(); });
+    if(t) t.addEventListener('click', function(){ try{ localStorage.setItem(cur==='1'?KEY:KEY+'2',today); }catch(e){} hidden[cur]=true; closePop(); });
   }
 
   /* ── 이벤트 영역의 예약 버튼이 보이면 플로팅 버튼 숨김(겹침 방지) ── */
@@ -2636,9 +2640,9 @@ initCoverflow('b2FacilityTrack','b2FacilityDots',{label:'시설', interval:3600}
     try{ history.replaceState(null,'', b ? '#b'+b : location.pathname+location.search); }catch(e){}
     window.dispatchEvent(new Event('resize'));
     if(scroll){ var t=document.getElementById('b'+b+'-top'); if(t) t.scrollIntoView({behavior:'smooth'}); }
-    if(scroll && b==='1' && window.__evPop) window.__evPop();
+    if(scroll && window.__evPop) window.__evPop(b);
   }
-  window.__setBranch=function(b){ set(b,false); if(b==='1' && window.__evPop) window.__evPop(); };
+  window.__setBranch=function(b){ set(b,false); if(window.__evPop) window.__evPop(b); };
   window.__branch=function(){ return cur; };
   document.querySelectorAll('.br-btn').forEach(function(x){ x.addEventListener('click', function(){ set(x.getAttribute('data-to'), true); }); });
   document.querySelectorAll('.nb-btn').forEach(function(x){ x.addEventListener('click', function(){ set(x.getAttribute('data-to'), true); }); });
@@ -2661,7 +2665,7 @@ initCoverflow('b2FacilityTrack','b2FacilityDots',{label:'시설', interval:3600}
         var go=function(){ if(!moved) target.scrollIntoView({behavior:'auto'}); };
         requestAnimationFrame(go); [300,800,1500,2500].forEach(function(t){ setTimeout(go,t); }); window.addEventListener('load', function(){ go(); setTimeout(go,300); });
       }
-    } else if(m[1]==='1' && window.__evPop){ window.__evPop(); }
+    } else if(window.__evPop){ window.__evPop(m[1]); }
   } else { set('', false); }
 })();
 </script>
